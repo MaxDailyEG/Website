@@ -20,14 +20,17 @@
     "introCtaLabel": "ENTER THE CAFÉ",
     "homeHeroTitle": "A Daily Dose of Positivity.",
     "homeHeroSubtitle": "Freshly pulled 100% Arabica espresso, ceremonial matcha clouds, artisan croissants, and toasted sourdough plates — served beneath warm rattan light.",
+    "homeBannerImageUrl": "/images/cafe/cafe-luxury-hero.webp",
     "insideSectionEyebrow": "INSIDE MAX DAILY",
     "insideSectionTitle": "Latest News, Stories & Café Moments",
     "insideSectionSubtitle": "Fresh updates from behind our granite bar, new seasonal pours, and real snapshots from inside MAX DAILY.",
     "breakfastCoverTitle": "Breakfast Menu",
     "breakfastCoverSubtitle": "Freshly Prepared · Bagels, Sourdough, Croissants & Salads",
+    "breakfastCoverImageUrl": "/images/menu/smoked-turkey-bagel.webp",
     "breakfastFooterNote": "All sandwiches come with golden seasoned potato wedges.",
     "drinksCoverTitle": "Drinks & Desserts",
     "drinksCoverSubtitle": "100% Arabica · Pour Over · Ceremonial Matcha · Patisserie",
+    "drinksCoverImageUrl": "/images/menu/ube-matcha-cloud.webp",
     "instagramUrl": "",
     "instagramHandle": "Configure Instagram in Admin",
     "facebookUrl": "",
@@ -2420,11 +2423,11 @@
       "publishedAt": "2026-12-06",
       "ctaLabel": "Explore Hot & Iced Coffee",
       "ctaHref": "/menu?section=drinks",
-      "isPinned": true,
+      "isPinned": false,
       "isActive": true,
       "sortOrder": 2,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-07T18:29:41.439Z"
     },
     {
       "id": "post-syrups-signatures",
@@ -2457,5 +2460,5 @@
       "updatedAt": "2026-12-07T12:00:00.000Z"
     }
   ],
-  "exportedAt": "2026-12-07T18:25:31.877Z"
+  "exportedAt": "2026-12-07T18:36:38.986Z"
 }
