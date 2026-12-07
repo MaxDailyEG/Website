@@ -7,5 +7,5 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 assets/
-data/
+/data/
 public/uploads/
