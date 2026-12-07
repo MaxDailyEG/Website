@@ -38,7 +38,7 @@ export function MenuExperience({ data }: MenuExperienceProps) {
 
   const [activeSection, setActiveSection] = useState<MenuSectionType | null>(initialSection);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("all");
-  const [viewMode, setViewMode] = useState<MenuViewMode>("deck");
+  const [viewMode, setViewMode] = useState<MenuViewMode>("editorial");
   const [searchQuery, setSearchQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [deckIndex, setDeckIndex] = useState(0);
