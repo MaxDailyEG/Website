@@ -122,14 +122,17 @@ export interface WebsiteSettings {
 
   homeHeroTitle: string;
   homeHeroSubtitle: string;
+  homeBannerImageUrl: string;
   insideSectionEyebrow: string;
   insideSectionTitle: string;
   insideSectionSubtitle: string;
   breakfastCoverTitle: string;
   breakfastCoverSubtitle: string;
+  breakfastCoverImageUrl: string;
   breakfastFooterNote: string;
   drinksCoverTitle: string;
   drinksCoverSubtitle: string;
+  drinksCoverImageUrl: string;
 
   // Social Hub & Visit Info
   instagramUrl: string;

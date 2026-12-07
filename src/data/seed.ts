@@ -35,15 +35,18 @@ export const INITIAL_SETTINGS: WebsiteSettings = {
   homeHeroTitle: "A Daily Dose of Positivity.",
   homeHeroSubtitle:
     "Freshly pulled 100% Arabica espresso, ceremonial matcha clouds, artisan croissants, and toasted sourdough plates — served beneath warm rattan light.",
+  homeBannerImageUrl: "/images/cafe/cafe-luxury-hero.webp",
   insideSectionEyebrow: "INSIDE MAX DAILY",
   insideSectionTitle: "Latest News, Stories & Café Moments",
   insideSectionSubtitle:
     "Fresh updates from behind our granite bar, new seasonal pours, and real snapshots from inside MAX DAILY.",
   breakfastCoverTitle: "Breakfast Menu",
   breakfastCoverSubtitle: "Freshly Prepared · Bagels, Sourdough, Croissants & Salads",
+  breakfastCoverImageUrl: "/images/menu/smoked-turkey-bagel.webp",
   breakfastFooterNote: "All sandwiches come with golden seasoned potato wedges.",
   drinksCoverTitle: "Drinks & Desserts",
   drinksCoverSubtitle: "100% Arabica · Pour Over · Ceremonial Matcha · Patisserie",
+  drinksCoverImageUrl: "/images/menu/ube-matcha-cloud.webp",
 
   // Unconfirmed business details remain clearly marked editable placeholders per project rules
   instagramUrl: "",

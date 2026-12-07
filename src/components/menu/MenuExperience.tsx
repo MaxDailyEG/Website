@@ -204,8 +204,8 @@ export function MenuExperience({ data }: MenuExperienceProps) {
 
                   {/* Floating Animated Breakfast Cutout */}
                   <motion.img
-                    src={assetUrl("/images/menu/smoked-salmon-sourdough.webp")}
-                    alt="Smoked Salmon Sourdough Plate"
+                    src={settings.breakfastCoverImageUrl || assetUrl("/images/menu/smoked-salmon-sourdough.webp")}
+                    alt="Breakfast Menu Highlight"
                     decoding="async"
                     animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
                     transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
@@ -256,8 +256,8 @@ export function MenuExperience({ data }: MenuExperienceProps) {
 
                   {/* Floating Animated Signature Drink Cutout */}
                   <motion.img
-                    src={assetUrl("/images/menu/ube-matcha-cloud.webp")}
-                    alt="MAX DAILY Ube Matcha Cloud"
+                    src={settings.drinksCoverImageUrl || assetUrl("/images/menu/ube-matcha-cloud.webp")}
+                    alt="Drinks & Desserts Highlight"
                     decoding="async"
                     animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
                     transition={{ duration: 4.5, delay: 0.35, repeat: Infinity, ease: "easeInOut" }}

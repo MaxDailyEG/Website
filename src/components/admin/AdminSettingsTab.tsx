@@ -299,23 +299,23 @@ export function AdminSettingsTab({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider mb-1">
+              Intro Subheadline
+            </label>
+            <input
+              type="text"
+              value={form.introSubheadline}
+              onChange={(e) => setForm({ ...form, introSubheadline: e.target.value })}
+              className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
               Home Hero Headline
             </label>
             <input
               type="text"
               value={form.homeHeroTitle}
               onChange={(e) => setForm({ ...form, homeHeroTitle: e.target.value })}
-              className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
-              Home Hero Subtitle
-            </label>
-            <input
-              type="text"
-              value={form.homeHeroSubtitle}
-              onChange={(e) => setForm({ ...form, homeHeroSubtitle: e.target.value })}
               className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
             />
           </div>
@@ -332,6 +332,17 @@ export function AdminSettingsTab({
           </div>
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider mb-1">
+              Breakfast Chapter Subtitle
+            </label>
+            <input
+              type="text"
+              value={form.breakfastCoverSubtitle}
+              onChange={(e) => setForm({ ...form, breakfastCoverSubtitle: e.target.value })}
+              className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
               Drinks Chapter Cover Title
             </label>
             <input
@@ -341,6 +352,36 @@ export function AdminSettingsTab({
               className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
             />
           </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
+              Drinks Chapter Subtitle
+            </label>
+            <input
+              type="text"
+              value={form.drinksCoverSubtitle}
+              onChange={(e) => setForm({ ...form, drinksCoverSubtitle: e.target.value })}
+              className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <ImageUploadField
+            label="Home Hero Loop Photo (.webp)"
+            value={form.homeBannerImageUrl}
+            onChange={(url) => setForm({ ...form, homeBannerImageUrl: url })}
+          />
+          <ImageUploadField
+            label="Breakfast Chapter Card Image (.webp)"
+            value={form.breakfastCoverImageUrl}
+            onChange={(url) => setForm({ ...form, breakfastCoverImageUrl: url })}
+          />
+          <ImageUploadField
+            label="Drinks & Desserts Card Image (.webp)"
+            value={form.drinksCoverImageUrl}
+            onChange={(url) => setForm({ ...form, drinksCoverImageUrl: url })}
+            helperText="Upload a new drink photo or enter /images/menu/<slug>.webp (e.g. iced-spanish-latte.webp, v60.webp, tiramisu-latte.webp)."
+          />
         </div>
       </section>
 

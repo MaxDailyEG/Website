@@ -119,6 +119,9 @@ export const localAdapter = {
         logoUrl: assetUrl(store.settings.logoUrl),
         logoLightUrl: assetUrl(store.settings.logoLightUrl),
         heroImageUrl: assetUrl(store.settings.heroImageUrl),
+        homeBannerImageUrl: assetUrl(store.settings.homeBannerImageUrl),
+        breakfastCoverImageUrl: assetUrl(store.settings.breakfastCoverImageUrl),
+        drinksCoverImageUrl: assetUrl(store.settings.drinksCoverImageUrl),
       },
       panels: {
         brand_story: {

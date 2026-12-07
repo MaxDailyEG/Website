@@ -88,7 +88,7 @@ export function HomeExperience({ data }: HomeExperienceProps) {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={assetUrl("/images/cafe/cafe-luxury-hero.webp")}
+                  src={settings.homeBannerImageUrl || assetUrl("/images/cafe/cafe-luxury-hero.webp")}
                   alt="MAX DAILY Sunlit Coffee Sanctuary"
                   fetchPriority="high"
                   decoding="async"
@@ -223,7 +223,7 @@ export function HomeExperience({ data }: HomeExperienceProps) {
 
                   {/* Floating Animated Breakfast Plate */}
                   <motion.img
-                    src={assetUrl("/images/menu/smoked-turkey-bagel.webp")}
+                    src={settings.breakfastCoverImageUrl || assetUrl("/images/menu/smoked-turkey-bagel.webp")}
                     alt="Smoked Turkey Bagel with Potato Wedges"
                     loading="lazy"
                     decoding="async"
@@ -263,8 +263,8 @@ export function HomeExperience({ data }: HomeExperienceProps) {
 
                   {/* Floating Animated Signature Cup */}
                   <motion.img
-                    src={assetUrl("/images/menu/ube-matcha-cloud.webp")}
-                    alt="MAX DAILY Ube Matcha Cloud"
+                    src={settings.drinksCoverImageUrl || assetUrl("/images/menu/ube-matcha-cloud.webp")}
+                    alt="MAX DAILY Signature Drink"
                     loading="lazy"
                     decoding="async"
                     animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
