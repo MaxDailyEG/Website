@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Subtle tactile 300-DPI cotton paper grain across editorial surfaces */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("/branding/paper-texture.webp");
+    background-size: 640px auto;
+    background-repeat: repeat;
+    opacity: 0.26;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-ui {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-mono-ledger {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Meridian Runway architectural hairline studio grid in warm Caramel Gold / Stone */
+.studio-hairline-grid {
+  background-image:
+    linear-gradient(to right, rgba(181, 133, 75, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(181, 133, 75, 0.13) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.studio-hairline-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(214, 178, 132, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 178, 132, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Refero cashmere/ledger capsule inset highlight */
+.pill-ledger-inset {
+  box-shadow: var(--shadow-pill-inset);
+}
+
+/* Hide scrollbars cleanly on horizontal mobile category pills & filmstrips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area utilities for modern iPhones & Android gesture bars */
+.pb-safe-nav {
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 16px);
+}
+
+.bottom-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Editorial dotted menu leader matching V5 print artwork */
+.editorial-dots {
+  flex: 1;
+  border-bottom: 1.5px dotted var(--dot-leader);
+  margin: 0 10px;
+  position: relative;
+  top: -4px;
+  min-width: 18px;
+}
+
+/* Subtle hotspot pulse ring */
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.hotspot-pulse-ring {
+  animation: hotspotPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hotspot-pulse-ring {
+    animation: none;
+    opacity: 0.25;
+  }
+}

@@ -1,0 +1,274 @@
+[
+  {
+    "slug": "nav-home",
+    "label": "Café Home",
+    "source": "iconify:ph/storefront-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/nav-home.svg"
+  },
+  {
+    "slug": "nav-explore",
+    "label": "360° Explore",
+    "source": "iconify:ph/compass-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/nav-explore.svg"
+  },
+  {
+    "slug": "nav-menu",
+    "label": "Editorial Menu",
+    "source": "iconify:ph/book-open-text-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/nav-menu.svg"
+  },
+  {
+    "slug": "nav-visit",
+    "label": "Visit & Map",
+    "source": "iconify:ph/map-pin-line-duotone",
+    "accent": "#163828",
+    "stroke": "#141312",
+    "path": "/icons/cafe/nav-visit.svg"
+  },
+  {
+    "slug": "hotspot-menu-board",
+    "label": "Digital Menu Board",
+    "source": "iconify:ph/chalkboard-simple-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/hotspot-menu-board.svg"
+  },
+  {
+    "slug": "hotspot-social-tablet",
+    "label": "Social Hub Tablet",
+    "source": "iconify:ph/device-tablet-speaker-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/hotspot-social-tablet.svg"
+  },
+  {
+    "slug": "hotspot-brand-story",
+    "label": "Brand Story",
+    "source": "iconify:ph/sparkle-duotone",
+    "accent": "#163828",
+    "stroke": "#141312",
+    "path": "/icons/cafe/hotspot-brand-story.svg"
+  },
+  {
+    "slug": "hotspot-coffee-bar",
+    "label": "Coffee Craft",
+    "source": "iconify:ph/coffee-bean-duotone",
+    "accent": "#77583C",
+    "stroke": "#141312",
+    "path": "/icons/cafe/hotspot-coffee-bar.svg"
+  },
+  {
+    "slug": "hotspot-portal",
+    "label": "Explore View",
+    "source": "iconify:ph/arrows-out-cardinal-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/hotspot-portal.svg"
+  },
+  {
+    "slug": "hotspot-panorama",
+    "label": "360° Panorama",
+    "source": "iconify:ph/panorama-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/hotspot-panorama.svg"
+  },
+  {
+    "slug": "cat-bagels",
+    "label": "Bagels & Sourdough",
+    "source": "iconify:ph/hamburger-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-bagels.svg"
+  },
+  {
+    "slug": "cat-croissants",
+    "label": "Croissants",
+    "source": "iconify:ph/bread-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-croissants.svg"
+  },
+  {
+    "slug": "cat-salads",
+    "label": "Salads",
+    "source": "iconify:ph/bowl-food-duotone",
+    "accent": "#163828",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-salads.svg"
+  },
+  {
+    "slug": "cat-hot-drinks",
+    "label": "Hot Drinks",
+    "source": "iconify:ph/coffee-duotone",
+    "accent": "#77583C",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-hot-drinks.svg"
+  },
+  {
+    "slug": "cat-pour-over",
+    "label": "Pour Over V60",
+    "source": "iconify:ph/flask-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-pour-over.svg"
+  },
+  {
+    "slug": "cat-matcha",
+    "label": "Signatures & Matcha",
+    "source": "iconify:ph/leaf-duotone",
+    "accent": "#163828",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-matcha.svg"
+  },
+  {
+    "slug": "cat-iced-coffee",
+    "label": "Iced Coffee",
+    "source": "iconify:ph/pint-glass-duotone",
+    "accent": "#77583C",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-iced-coffee.svg"
+  },
+  {
+    "slug": "cat-soda",
+    "label": "Sparkling Soda",
+    "source": "iconify:ph/champagne-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-soda.svg"
+  },
+  {
+    "slug": "cat-refreshers",
+    "label": "Refreshers",
+    "source": "iconify:ph/orange-slice-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-refreshers.svg"
+  },
+  {
+    "slug": "cat-milkshakes",
+    "label": "Milkshakes",
+    "source": "iconify:ph/ice-cream-duotone",
+    "accent": "#77583C",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-milkshakes.svg"
+  },
+  {
+    "slug": "cat-smoothies",
+    "label": "Smoothies",
+    "source": "iconify:ph/cherries-duotone",
+    "accent": "#163828",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-smoothies.svg"
+  },
+  {
+    "slug": "cat-desserts",
+    "label": "Desserts",
+    "source": "iconify:ph/cake-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-desserts.svg"
+  },
+  {
+    "slug": "cat-cookies",
+    "label": "Bakery & Cookies",
+    "source": "iconify:ph/cookie-duotone",
+    "accent": "#77583C",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-cookies.svg"
+  },
+  {
+    "slug": "cat-extras",
+    "label": "Cup Extras",
+    "source": "iconify:ph/drop-half-bottom-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-extras.svg"
+  },
+  {
+    "slug": "cat-tea",
+    "label": "Fine Tea",
+    "source": "iconify:ph/tea-bag-duotone",
+    "accent": "#163828",
+    "stroke": "#141312",
+    "path": "/icons/cafe/cat-tea.svg"
+  },
+  {
+    "slug": "social-instagram",
+    "label": "Instagram",
+    "source": "iconify:ph/instagram-logo-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/social-instagram.svg"
+  },
+  {
+    "slug": "social-facebook",
+    "label": "Facebook",
+    "source": "iconify:ph/facebook-logo-duotone",
+    "accent": "#77583C",
+    "stroke": "#141312",
+    "path": "/icons/cafe/social-facebook.svg"
+  },
+  {
+    "slug": "social-whatsapp",
+    "label": "WhatsApp",
+    "source": "iconify:ph/whatsapp-logo-duotone",
+    "accent": "#163828",
+    "stroke": "#141312",
+    "path": "/icons/cafe/social-whatsapp.svg"
+  },
+  {
+    "slug": "social-tiktok",
+    "label": "TikTok",
+    "source": "iconify:ph/tiktok-logo-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/social-tiktok.svg"
+  },
+  {
+    "slug": "social-reviews",
+    "label": "Google Reviews",
+    "source": "iconify:ph/star-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/social-reviews.svg"
+  },
+  {
+    "slug": "visit-directions",
+    "label": "Directions",
+    "source": "iconify:ph/navigation-arrow-duotone",
+    "accent": "#163828",
+    "stroke": "#141312",
+    "path": "/icons/cafe/visit-directions.svg"
+  },
+  {
+    "slug": "visit-hours",
+    "label": "Opening Hours",
+    "source": "iconify:ph/clock-duotone",
+    "accent": "#B5854B",
+    "stroke": "#141312",
+    "path": "/icons/cafe/visit-hours.svg"
+  },
+  {
+    "slug": "visit-phone",
+    "label": "Phone",
+    "source": "iconify:ph/phone-call-duotone",
+    "accent": "#77583C",
+    "stroke": "#141312",
+    "path": "/icons/cafe/visit-phone.svg"
+  },
+  {
+    "slug": "visit-wifi",
+    "label": "Guest Wi-Fi",
+    "source": "iconify:ph/wifi-high-duotone",
+    "accent": "#163828",
+    "stroke": "#141312",
+    "path": "/icons/cafe/visit-wifi.svg"
+  }
+]

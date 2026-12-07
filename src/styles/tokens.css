@@ -1,0 +1,71 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   MAX DAILY — OFFICIAL LOCKED 60 / 30 / 10 THREE-LAYER DESIGN TOKEN SYSTEM
+   60% Crema Clásica | 30% Crisp Carbon Black | 10% Gold, Coffee Brown & Verde
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── LAYER 1: PRIMITIVE TOKENS ── */
+  --crema-clasica: #F5EFE2;
+  --crema-alabaster: #FAF6EE;
+  --crema-linen: #E9DFCE;
+
+  --black-carbon: #141312;
+  --espresso-ledger: #1B1511;
+  --black-charcoal: #262422;
+  --ink-muted-raw: #4B4743;
+
+  --gold-caramel: #B5854B;
+  --gold-soft: #D6B284;
+  --coffee-brown: #77583C;
+  --warm-kraft: #A87E57;
+  --coffee-tint: #EDE2D5;
+
+  --stone-gray: #D4CFC7;
+  --stone-mist: #E7E3DC;
+  --slate-text: #625D57;
+
+  --verde-abeto: #163828;
+  --verde-mid: #23503B;
+  --verde-tint: #E2EBE5;
+
+  --status-danger: #9B2C2C;
+  --status-danger-bg: #FBEAEA;
+
+  /* ── LAYER 2: SEMANTIC TOKENS ── */
+  --surface-canvas: var(--crema-clasica);
+  --surface-elevated: var(--crema-alabaster);
+  --surface-recessed: var(--crema-linen);
+  --surface-dark: var(--black-carbon);
+  --surface-stone: var(--stone-mist);
+
+  --text-primary: var(--black-carbon);
+  --text-heading: var(--black-charcoal);
+  --text-secondary: var(--ink-muted-raw);
+  --text-muted: var(--slate-text);
+  --text-price: var(--coffee-brown);
+  --text-inverse: var(--crema-alabaster);
+
+  --accent-gold: var(--gold-caramel);
+  --accent-coffee: var(--coffee-brown);
+  --accent-verde: var(--verde-abeto);
+
+  --border-subtle: rgba(181, 133, 75, 0.28);
+  --border-gold: rgba(181, 133, 75, 0.58);
+  --border-stone: rgba(111, 107, 101, 0.26);
+  --border-strong: var(--black-carbon);
+  --dot-leader: #C9B29A;
+
+  /* ── LAYER 3: COMPONENT & MOTION TOKENS ── */
+  --nav-height: 68px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  --shadow-pedestal: 0 10px 28px -20px rgba(20, 19, 18, 0.12), 0 1px 0 0 rgba(255, 255, 255, 0.65) inset;
+  --shadow-pill-inset: 0 1px 0 0 rgba(255, 255, 255, 0.12) inset;
+  --shadow-sheet: 0 -16px 48px rgba(20, 19, 18, 0.18);
+  --shadow-hotspot: 0 4px 18px rgba(20, 19, 18, 0.28);
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
