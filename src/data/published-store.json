@@ -68,7 +68,7 @@
       "imageUrl": "/images/cafe/cafe-story-wall.webp",
       "ctaLabel": "Explore Full Menu",
       "ctaHref": "/menu",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-07T18:52:28.682Z"
     },
     "coffee_experience": {
       "id": "coffee_experience",
@@ -84,7 +84,7 @@
       "imageUrl": "/images/cafe/cafe-espresso-bar.webp",
       "ctaLabel": "Browse Drinks Menu",
       "ctaHref": "/menu?section=drinks",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-07T18:52:28.686Z"
     }
   },
   "categories": [
@@ -2460,5 +2460,5 @@
       "updatedAt": "2026-12-07T12:00:00.000Z"
     }
   ],
-  "exportedAt": "2026-12-07T18:38:36.020Z"
+  "exportedAt": "2026-12-07T18:52:40.951Z"
 }
