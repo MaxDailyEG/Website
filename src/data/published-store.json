@@ -585,11 +585,11 @@
       "allergens": [],
       "options": [],
       "availability": "available",
-      "isFeatured": false,
+      "isFeatured": true,
       "sortOrder": 10,
       "requiresVerification": false,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-07T18:24:57.815Z"
     },
     {
       "id": "prod-flat-white",
@@ -929,12 +929,12 @@
       "allergens": [],
       "options": [],
       "availability": "available",
-      "isFeatured": false,
+      "isFeatured": true,
       "badge": "Featured",
       "sortOrder": 23,
       "requiresVerification": false,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-07T18:25:02.440Z"
     },
     {
       "id": "prod-v60",
@@ -975,12 +975,12 @@
         }
       ],
       "availability": "available",
-      "isFeatured": true,
+      "isFeatured": false,
       "badge": "Manual Brew",
       "sortOrder": 24,
       "requiresVerification": false,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-07T18:25:03.396Z"
     },
     {
       "id": "prod-matcha",
@@ -1044,11 +1044,11 @@
       "allergens": [],
       "options": [],
       "availability": "available",
-      "isFeatured": true,
+      "isFeatured": false,
       "sortOrder": 26,
       "requiresVerification": false,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-07T18:25:05.234Z"
     },
     {
       "id": "prod-coconut-matcha",
@@ -1903,11 +1903,11 @@
       "allergens": [],
       "options": [],
       "availability": "available",
-      "isFeatured": false,
+      "isFeatured": true,
       "sortOrder": 57,
       "requiresVerification": false,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-07T18:25:20.421Z"
     },
     {
       "id": "prod-mango-coconut",
@@ -2457,5 +2457,5 @@
       "updatedAt": "2026-12-07T12:00:00.000Z"
     }
   ],
-  "exportedAt": "2026-12-07T18:18:40.072Z"
+  "exportedAt": "2026-12-07T18:25:31.877Z"
 }
