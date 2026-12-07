@@ -33,7 +33,10 @@ jobs:
       - name: Configure static export for GitHub Pages
         run: |
           rm -rf src/app/api src/app/admin src/middleware.ts
-          sed -i 's/force-dynamic/force-static/g' src/app/page.tsx src/app/menu/page.tsx src/app/visit/page.tsx src/app/product/\[slug\]/page.tsx
+          find src/app -type f -name "*.tsx" -exec sed -i 's/force-dynamic/force-static/g' {} +
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
 
       - name: Build static site
         env:
