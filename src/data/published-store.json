@@ -34,9 +34,9 @@
     "instagramUrl": "https://www.instagram.com/maxdaily.eg/",
     "instagramHandle": "@MaxDaily.Eg",
     "facebookUrl": "https://www.facebook.com/MaxDaily.EG",
-    "facebookHandle": "Configure Facebook in Admin",
-    "tiktokUrl": "",
-    "tiktokHandle": "",
+    "facebookHandle": "@MaxDaily.EG",
+    "tiktokUrl": "https://www.tiktok.com/@maxdaily.eg",
+    "tiktokHandle": "@maxdaily.eg",
     "googleMapsUrl": "https://maps.app.goo.gl/N43FaPy3U2KAswJT9?g_st=ac",
     "googleReviewsUrl": "https://share.google/ceCmXiLRx8umqWh9t",
     "googlePlaceId": "",
@@ -52,7 +52,7 @@
     "socialWelcomeBody": "Follow daily pours, fresh artisan bakes, directions, and guest reviews from our café counter hub.",
     "businessInfoVerified": true,
     "ga4MeasurementId": "",
-    "updatedAt": "2026-12-07T19:35:21.132Z"
+    "updatedAt": "2026-12-07T19:43:21.377Z"
   },
   "panels": {
     "brand_story": {
@@ -69,7 +69,7 @@
       "imageUrl": "/images/cafe/cafe-story-wall.webp",
       "ctaLabel": "Explore Full Menu",
       "ctaHref": "/menu",
-      "updatedAt": "2026-12-07T19:35:21.145Z"
+      "updatedAt": "2026-12-07T19:43:21.390Z"
     },
     "coffee_experience": {
       "id": "coffee_experience",
@@ -85,7 +85,7 @@
       "imageUrl": "/images/cafe/cafe-espresso-bar.webp",
       "ctaLabel": "Browse Drinks Menu",
       "ctaHref": "/menu?section=drinks",
-      "updatedAt": "2026-12-07T19:35:21.153Z"
+      "updatedAt": "2026-12-07T19:43:21.405Z"
     }
   },
   "categories": [
@@ -2461,5 +2461,5 @@
       "updatedAt": "2026-12-07T12:00:00.000Z"
     }
   ],
-  "exportedAt": "2026-12-07T19:40:22.473Z"
+  "exportedAt": "2026-12-07T19:43:21.424Z"
 }
