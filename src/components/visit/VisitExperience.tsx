@@ -273,6 +273,48 @@ export function VisitExperience({ data }: VisitExperienceProps) {
                   <span>Instagram editable in Admin</span>
                 </div>
               )}
+
+              {settings.facebookUrl ? (
+                <a
+                  href={settings.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent("social_link_clicked", { platform: "facebook" })}
+                  className="min-h-14 px-4 rounded-2xl bg-[#F5EFE2] border border-[#B5854B]/35 hover:border-[#141312] flex items-center justify-between transition"
+                >
+                  <span className="flex items-center gap-2.5 text-xs font-semibold text-[#141312]">
+                    <CafeIcon slug="social-facebook" size={20} />
+                    <span>{settings.facebookHandle || "Facebook"}</span>
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[#77583C]" />
+                </a>
+              ) : (
+                <div className="min-h-14 px-4 rounded-2xl bg-[#F5EFE2]/60 border border-dashed border-[#B5854B]/35 flex items-center gap-2.5 text-xs text-[#625D57]">
+                  <CafeIcon slug="social-facebook" size={20} />
+                  <span>Facebook editable in Admin</span>
+                </div>
+              )}
+
+              {settings.tiktokUrl ? (
+                <a
+                  href={settings.tiktokUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent("social_link_clicked", { platform: "tiktok" })}
+                  className="min-h-14 px-4 rounded-2xl bg-[#F5EFE2] border border-[#B5854B]/35 hover:border-[#141312] flex items-center justify-between transition"
+                >
+                  <span className="flex items-center gap-2.5 text-xs font-semibold text-[#141312]">
+                    <CafeIcon slug="social-tiktok" size={20} />
+                    <span>{settings.tiktokHandle || "TikTok"}</span>
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[#77583C]" />
+                </a>
+              ) : (
+                <div className="min-h-14 px-4 rounded-2xl bg-[#F5EFE2]/60 border border-dashed border-[#B5854B]/35 flex items-center gap-2.5 text-xs text-[#625D57]">
+                  <CafeIcon slug="social-tiktok" size={20} />
+                  <span>TikTok editable in Admin</span>
+                </div>
+              )}
             </div>
           </div>
         </EditorialSectionReveal>

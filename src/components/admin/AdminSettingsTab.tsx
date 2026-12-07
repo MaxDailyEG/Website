@@ -524,6 +524,42 @@ export function AdminSettingsTab({
           </div>
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider mb-1">
+              Facebook Handle
+            </label>
+            <input
+              type="text"
+              value={form.facebookHandle}
+              onChange={(e) => setForm({ ...form, facebookHandle: e.target.value })}
+              placeholder="MaxDaily.EG"
+              className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
+              TikTok URL
+            </label>
+            <input
+              type="url"
+              value={form.tiktokUrl}
+              onChange={(e) => setForm({ ...form, tiktokUrl: e.target.value })}
+              placeholder="https://tiktok.com/@..."
+              className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
+              TikTok Handle
+            </label>
+            <input
+              type="text"
+              value={form.tiktokHandle}
+              onChange={(e) => setForm({ ...form, tiktokHandle: e.target.value })}
+              placeholder="@maxdaily.eg"
+              className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
               WhatsApp URL
             </label>
             <input

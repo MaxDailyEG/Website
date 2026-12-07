@@ -131,6 +131,7 @@ export const settingsInputSchema = z.object({
   facebookUrl: z.string().trim().max(400),
   facebookHandle: z.string().trim().max(120),
   tiktokUrl: z.string().trim().max(400),
+  tiktokHandle: z.string().trim().max(120),
   googleMapsUrl: z.string().trim().max(500),
   googleReviewsUrl: z.string().trim().max(500),
   googlePlaceId: z.string().trim().max(200),

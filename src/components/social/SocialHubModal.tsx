@@ -64,6 +64,17 @@ export function SocialHubModal({ isOpen, onClose, settings }: SocialHubModalProp
       url: settings.facebookUrl,
       icon: "social-facebook",
     },
+    ...(settings.tiktokUrl
+      ? [
+          {
+            id: "tiktok",
+            label: "TikTok",
+            subtitle: settings.tiktokHandle || "Short-form reels & pours",
+            url: settings.tiktokUrl,
+            icon: "social-tiktok",
+          },
+        ]
+      : []),
     {
       id: "maps",
       label: "Google Maps",

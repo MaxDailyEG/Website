@@ -140,6 +140,7 @@ export interface WebsiteSettings {
   facebookUrl: string;
   facebookHandle: string;
   tiktokUrl: string;
+  tiktokHandle: string;
   googleMapsUrl: string;
   googleReviewsUrl: string;
   googlePlaceId: string;

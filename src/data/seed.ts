@@ -54,6 +54,7 @@ export const INITIAL_SETTINGS: WebsiteSettings = {
   facebookUrl: "",
   facebookHandle: "Configure Facebook in Admin",
   tiktokUrl: "",
+  tiktokHandle: "",
   googleMapsUrl: "",
   googleReviewsUrl: "",
   googlePlaceId: "",
