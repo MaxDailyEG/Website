@@ -16,15 +16,38 @@ import type {
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const STORE_PATH = path.join(DATA_DIR, "store.json");
+const PUBLISHED_SNAPSHOT_PATH = path.join(process.cwd(), "src", "data", "published-store.json");
 
 let writeChain: Promise<unknown> = Promise.resolve();
+
+function buildBaselineStore(): StorefrontData {
+  const defaults = createInitialStorefrontData("local");
+  if (fs.existsSync(PUBLISHED_SNAPSHOT_PATH)) {
+    try {
+      const snap = JSON.parse(fs.readFileSync(PUBLISHED_SNAPSHOT_PATH, "utf8")) as Partial<StorefrontData>;
+      return {
+        ...defaults,
+        settings: snap.settings ? { ...defaults.settings, ...snap.settings } : defaults.settings,
+        panels: snap.panels || defaults.panels,
+        categories: Array.isArray(snap.categories) ? snap.categories : defaults.categories,
+        products: Array.isArray(snap.products) ? snap.products : defaults.products,
+        extras: Array.isArray(snap.extras) ? snap.extras : defaults.extras,
+        insidePosts: Array.isArray(snap.insidePosts) ? snap.insidePosts : defaults.insidePosts,
+        storageAdapter: "local",
+      };
+    } catch {
+      return defaults;
+    }
+  }
+  return defaults;
+}
 
 function ensureStore(): StorefrontData {
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
   if (!fs.existsSync(STORE_PATH)) {
-    const initial = createInitialStorefrontData("local");
+    const initial = buildBaselineStore();
     fs.writeFileSync(STORE_PATH, JSON.stringify(initial, null, 2), "utf8");
     return initial;
   }

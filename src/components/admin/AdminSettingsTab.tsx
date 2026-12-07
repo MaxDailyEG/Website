@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Save } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { CheckCircle2, KeyRound, Rocket, Save } from "lucide-react";
 import type { ContentPanel, WebsiteSettings } from "@/types/domain";
 import { ImageUploadField } from "@/components/admin/ImageUploadField";
 
@@ -22,6 +22,88 @@ export function AdminSettingsTab({
   const [storyPanel, setStoryPanel] = useState<ContentPanel>({ ...panels.brand_story });
   const [coffeePanel, setCoffeePanel] = useState<ContentPanel>({ ...panels.coffee_experience });
   const [saving, setSaving] = useState(false);
+
+  // GitHub Deploy Key / Live Publish State
+  const [deployRepoUrl, setDeployRepoUrl] = useState("https://github.com/MaxDailyEG/Website.git");
+  const [deployBranch, setDeployBranch] = useState("main");
+  const [deployLiveUrl, setDeployLiveUrl] = useState("https://maxdailyeg.github.io/Website/");
+  const [deployAuthMode, setDeployAuthMode] = useState<"token" | "ssh_key">("ssh_key");
+  const [deployToken, setDeployToken] = useState("");
+  const [deploySshKey, setDeploySshKey] = useState("");
+  const [hasToken, setHasToken] = useState(false);
+  const [hasSshKey, setHasSshKey] = useState(false);
+  const [lastPublishedAt, setLastPublishedAt] = useState<string | undefined>(undefined);
+  const [lastCommitSha, setLastCommitSha] = useState<string | undefined>(undefined);
+  const [savingDeploy, setSavingDeploy] = useState(false);
+  const [publishing, setPublishing] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/admin/deploy", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d) return;
+        setDeployRepoUrl(d.repoUrl || "https://github.com/MaxDailyEG/Website.git");
+        setDeployBranch(d.branch || "main");
+        setDeployLiveUrl(d.liveSiteUrl || "https://maxdailyeg.github.io/Website/");
+        setDeployAuthMode(d.authMode || "ssh_key");
+        setHasToken(Boolean(d.hasToken));
+        setHasSshKey(Boolean(d.hasSshKey));
+        setLastPublishedAt(d.lastPublishedAt);
+        setLastCommitSha(d.lastCommitSha);
+      })
+      .catch(() => undefined);
+  }, []);
+
+  const handleSaveDeployConfig = async () => {
+    setSavingDeploy(true);
+    try {
+      const res = await fetch("/api/admin/deploy", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          repoUrl: deployRepoUrl,
+          branch: deployBranch,
+          liveSiteUrl: deployLiveUrl,
+          authMode: deployAuthMode,
+          ...(deployToken.trim() ? { githubToken: deployToken.trim() } : {}),
+          ...(deploySshKey.trim() ? { sshPrivateKey: deploySshKey.trim() } : {}),
+        }),
+      });
+      const d = await res.json();
+      if (!res.ok) {
+        onNotify(d.error || "Failed saving Deploy Key settings.", true);
+      } else {
+        setHasToken(Boolean(d.hasToken));
+        setHasSshKey(Boolean(d.hasSshKey));
+        setDeployToken("");
+        setDeploySshKey("");
+        onNotify("Saved GitHub Deploy Key configuration securely.");
+      }
+    } catch {
+      onNotify("Network error saving Deploy Key settings.", true);
+    } finally {
+      setSavingDeploy(false);
+    }
+  };
+
+  const handlePublishNow = async () => {
+    setPublishing(true);
+    try {
+      const res = await fetch("/api/admin/deploy", { method: "POST" });
+      const d = await res.json();
+      if (!res.ok) {
+        onNotify(d.error || "Publish failed.", true);
+      } else {
+        setLastPublishedAt(d.publishedAt);
+        setLastCommitSha(d.commitSha);
+        onNotify(`Published (${d.commitSha})! Live site rebuilding at ${d.liveSiteUrl} (~60s).`);
+      }
+    } catch {
+      onNotify("Network error publishing live.", true);
+    } finally {
+      setPublishing(false);
+    }
+  };
 
   const saveAllSettings = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -524,6 +606,165 @@ export function AdminSettingsTab({
             placeholder="G-XXXXXXXXXX"
             className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
           />
+        </div>
+      </section>
+
+      {/* 6. GitHub Deploy Key & One-Click Live Publish */}
+      <section className="rounded-[24px] bg-[#FAF6EE] border border-[#163828]/35 p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-editorial italic text-2xl font-semibold text-[#141312] flex items-center gap-2">
+              <KeyRound className="w-5 h-5 text-[#163828]" />
+              <span>6. GitHub Deploy Key & Live Publish</span>
+            </h2>
+            <p className="text-xs text-[#625D57] mt-0.5">
+              Connect an SSH Deploy Key (with write access) or GitHub Token so clicking{" "}
+              <strong>Publish Live</strong> pushes Admin edits &amp; WebP uploads straight to{" "}
+              <span className="font-mono-ledger">{deployLiveUrl}</span>.
+            </p>
+          </div>
+          {(hasSshKey || hasToken) && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E2EBE5] text-[#163828] text-[11px] font-bold">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>
+                {deployAuthMode === "ssh_key" && hasSshKey
+                  ? "SSH Deploy Key Saved"
+                  : hasToken
+                  ? "GitHub Token Saved"
+                  : "Configured"}
+              </span>
+            </span>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
+              GitHub Repository URL
+            </label>
+            <input
+              type="text"
+              value={deployRepoUrl}
+              onChange={(e) => setDeployRepoUrl(e.target.value)}
+              className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
+              Branch
+            </label>
+            <input
+              type="text"
+              value={deployBranch}
+              onChange={(e) => setDeployBranch(e.target.value)}
+              className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
+              Live Public URL
+            </label>
+            <input
+              type="url"
+              value={deployLiveUrl}
+              onChange={(e) => setDeployLiveUrl(e.target.value)}
+              className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setDeployAuthMode("ssh_key")}
+            className={`min-h-10 px-4 rounded-full text-xs font-bold border cursor-pointer transition ${
+              deployAuthMode === "ssh_key"
+                ? "bg-[#141312] text-[#FAF6EE] border-[#141312]"
+                : "bg-[#F5EFE2] text-[#141312] border-[#B5854B]/35"
+            }`}
+          >
+            SSH Deploy Key (Recommended)
+          </button>
+          <button
+            type="button"
+            onClick={() => setDeployAuthMode("token")}
+            className={`min-h-10 px-4 rounded-full text-xs font-bold border cursor-pointer transition ${
+              deployAuthMode === "token"
+                ? "bg-[#141312] text-[#FAF6EE] border-[#141312]"
+                : "bg-[#F5EFE2] text-[#141312] border-[#B5854B]/35"
+            }`}
+          >
+            GitHub Token (PAT)
+          </button>
+        </div>
+
+        {deployAuthMode === "ssh_key" ? (
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
+              SSH Deploy Private Key (stored locally in gitignored /data/deploy_key)
+            </label>
+            <textarea
+              rows={4}
+              value={deploySshKey}
+              onChange={(e) => setDeploySshKey(e.target.value)}
+              placeholder={
+                hasSshKey
+                  ? "Deploy key already saved securely. Paste a new key only to replace it."
+                  : "-----BEGIN OPENSSH PRIVATE KEY-----\n...\n-----END OPENSSH PRIVATE KEY-----"
+              }
+              className="w-full p-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 font-mono-ledger text-xs"
+            />
+          </div>
+        ) : (
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
+              GitHub Personal Access Token (stored locally in gitignored /data/deploy-config.json)
+            </label>
+            <input
+              type="password"
+              value={deployToken}
+              onChange={(e) => setDeployToken(e.target.value)}
+              placeholder={
+                hasToken
+                  ? "Token already saved securely. Paste a new token only to replace it."
+                  : "ghp_..."
+              }
+              className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
+            />
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="text-xs text-[#625D57]">
+            {lastPublishedAt ? (
+              <span>
+                Last published: <strong>{new Date(lastPublishedAt).toLocaleString()}</strong> (
+                <code className="text-[#141312]">{lastCommitSha}</code>)
+              </span>
+            ) : (
+              <span>Not published from Admin yet.</span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={savingDeploy}
+              onClick={handleSaveDeployConfig}
+              className="min-h-11 px-4 rounded-full bg-[#E9DFCE] text-[#141312] text-xs font-bold uppercase tracking-wider hover:bg-[#D9C8AD] disabled:opacity-50 cursor-pointer"
+            >
+              {savingDeploy ? "Saving Key..." : "Save Deploy Key"}
+            </button>
+            <button
+              type="button"
+              disabled={publishing}
+              onClick={handlePublishNow}
+              className="min-h-11 px-5 rounded-full bg-[#163828] text-[#FAF6EE] text-xs font-bold uppercase tracking-[0.16em] flex items-center gap-2 hover:bg-[#23503B] disabled:opacity-50 cursor-pointer"
+            >
+              <Rocket className="w-4 h-4 text-[#D6B284]" />
+              <span>{publishing ? "Publishing..." : "Publish Live Now"}</span>
+            </button>
+          </div>
         </div>
       </section>
 

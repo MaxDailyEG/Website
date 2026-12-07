@@ -3,7 +3,7 @@
 import React, { useCallback, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ExternalLink, LogOut } from "lucide-react";
+import { ExternalLink, LogOut, Rocket } from "lucide-react";
 import type { StorefrontData } from "@/types/domain";
 import { MaxDailyLogo } from "@/components/branding/MaxDailyLogo";
 import { CafeIcon } from "@/components/icons/CafeIcon";
@@ -37,6 +37,7 @@ export function AdminDashboard({
   const router = useRouter();
   const [store, setStore] = useState<StorefrontData>(initialStore);
   const [activeTab, setActiveTab] = useState<AdminTabKey>(initialTab);
+  const [publishing, setPublishing] = useState(false);
   const [toast, setToast] = useState<{ msg: string; isError?: boolean } | null>(null);
 
   const notify = useCallback((msg: string, isError = false) => {
@@ -68,6 +69,25 @@ export function AdminDashboard({
     router.refresh();
   };
 
+  const handlePublishLive = async () => {
+    setPublishing(true);
+    try {
+      const res = await fetch("/api/admin/deploy", { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) {
+        notify(data.error || "Publish failed. Check Deploy Key in Brand & Site CMS.", true);
+      } else {
+        notify(
+          `Published (${data.commitSha})! Live site rebuilding at ${data.liveSiteUrl} (~60s).`
+        );
+      }
+    } catch {
+      notify("Network error publishing to GitHub.", true);
+    } finally {
+      setPublishing(false);
+    }
+  };
+
   return (
     <div className="relative z-10 min-h-dvh flex flex-col">
       {/* Admin Top Bar */}
@@ -85,6 +105,15 @@ export function AdminDashboard({
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={publishing}
+              onClick={handlePublishLive}
+              className="min-h-10 px-3.5 rounded-full bg-[#163828] text-[#FAF6EE] text-xs font-bold flex items-center gap-1.5 hover:bg-[#23503B] disabled:opacity-50 transition cursor-pointer"
+            >
+              <Rocket className="w-3.5 h-3.5 text-[#D6B284]" />
+              <span>{publishing ? "Publishing..." : "Publish Live"}</span>
+            </button>
             <Link
               href="/"
               target="_blank"
