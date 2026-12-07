@@ -113,7 +113,7 @@ export function saveDeployConfig(input: {
 function toSshRemoteUrl(repoUrl: string): string {
   const httpsMatch = repoUrl.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+?)(?:\.git)?\/?$/i);
   if (httpsMatch) {
-    return `git@github.com:${httpsMatch[1]}/${httpsMatch[2]}.git`;
+    return `ssh://git@ssh.github.com:443/${httpsMatch[1]}/${httpsMatch[2]}.git`;
   }
   return repoUrl;
 }
