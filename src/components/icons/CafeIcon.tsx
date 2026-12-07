@@ -1,5 +1,6 @@
 import React from "react";
 import { getCafeIconPath } from "@/data/cafe-icons";
+import { assetUrl } from "@/lib/assets";
 
 interface CafeIconProps {
   slug?: string;
@@ -9,7 +10,7 @@ interface CafeIconProps {
 }
 
 export function CafeIcon({ slug, size = 20, className = "", alt = "" }: CafeIconProps) {
-  const src = getCafeIconPath(slug);
+  const src = assetUrl(getCafeIconPath(slug));
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img

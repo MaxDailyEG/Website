@@ -15,6 +15,7 @@ import {
   TiltInteractiveCard,
 } from "@/components/motion/MotionPrimitives";
 import { trackEvent } from "@/lib/analytics/tracker";
+import { assetUrl } from "@/lib/assets";
 
 interface VisitExperienceProps {
   data: StorefrontData;
@@ -56,7 +57,7 @@ export function VisitExperience({ data }: VisitExperienceProps) {
           <div className="relative rounded-[28px] overflow-hidden border border-[#B5854B]/45 bg-[#141312] aspect-[16/10] sm:aspect-[16/7]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/cafe/cafe-espresso-bar.webp"
+              src={assetUrl("/images/cafe/cafe-espresso-bar.webp")}
               alt="MAX DAILY Espresso Bar Counter"
               fetchPriority="high"
               decoding="async"
@@ -84,7 +85,7 @@ export function VisitExperience({ data }: VisitExperienceProps) {
         </EditorialSectionReveal>
 
         {/* Editable Placeholder Notice When Unverified */}
-        {!settings.businessInfoVerified && (
+        {!settings.businessInfoVerified && process.env.NEXT_PUBLIC_GITHUB_PAGES !== "true" && (
           <div className="rounded-2xl bg-[#F5EFE2] border border-dashed border-[#B5854B]/55 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs text-[#4B4743]">
               <strong className="text-[#141312]">Business Details Pending Confirmation:</strong>{" "}

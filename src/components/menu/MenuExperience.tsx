@@ -18,6 +18,7 @@ import {
   TiltInteractiveCard,
 } from "@/components/motion/MotionPrimitives";
 import { trackEvent } from "@/lib/analytics/tracker";
+import { assetUrl } from "@/lib/assets";
 
 type MenuViewMode = "deck" | "editorial" | "list";
 
@@ -203,7 +204,7 @@ export function MenuExperience({ data }: MenuExperienceProps) {
 
                   {/* Floating Animated Breakfast Cutout */}
                   <motion.img
-                    src="/images/menu/smoked-salmon-sourdough.webp"
+                    src={assetUrl("/images/menu/smoked-salmon-sourdough.webp")}
                     alt="Smoked Salmon Sourdough Plate"
                     decoding="async"
                     animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
@@ -255,7 +256,7 @@ export function MenuExperience({ data }: MenuExperienceProps) {
 
                   {/* Floating Animated Signature Drink Cutout */}
                   <motion.img
-                    src="/images/menu/ube-matcha-cloud.webp"
+                    src={assetUrl("/images/menu/ube-matcha-cloud.webp")}
                     alt="MAX DAILY Ube Matcha Cloud"
                     decoding="async"
                     animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}

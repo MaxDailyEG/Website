@@ -9,6 +9,11 @@ import { ProductDetailContent } from "@/components/products/ProductDetailContent
 
 export const dynamic = "force-dynamic";
 
+export async function generateStaticParams() {
+  const data = await getRepository().getPublicStorefront();
+  return data.products.map((p) => ({ slug: p.slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {

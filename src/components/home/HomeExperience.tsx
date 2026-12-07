@@ -18,6 +18,7 @@ import {
   TiltInteractiveCard,
 } from "@/components/motion/MotionPrimitives";
 import { trackEvent } from "@/lib/analytics/tracker";
+import { assetUrl } from "@/lib/assets";
 
 interface HomeExperienceProps {
   data: StorefrontData;
@@ -87,7 +88,7 @@ export function HomeExperience({ data }: HomeExperienceProps) {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/cafe/cafe-luxury-hero.webp"
+                  src={assetUrl("/images/cafe/cafe-luxury-hero.webp")}
                   alt="MAX DAILY Sunlit Coffee Sanctuary"
                   fetchPriority="high"
                   decoding="async"
@@ -222,7 +223,7 @@ export function HomeExperience({ data }: HomeExperienceProps) {
 
                   {/* Floating Animated Breakfast Plate */}
                   <motion.img
-                    src="/images/menu/smoked-turkey-bagel.webp"
+                    src={assetUrl("/images/menu/smoked-turkey-bagel.webp")}
                     alt="Smoked Turkey Bagel with Potato Wedges"
                     loading="lazy"
                     decoding="async"
@@ -262,7 +263,7 @@ export function HomeExperience({ data }: HomeExperienceProps) {
 
                   {/* Floating Animated Signature Cup */}
                   <motion.img
-                    src="/images/menu/ube-matcha-cloud.webp"
+                    src={assetUrl("/images/menu/ube-matcha-cloud.webp")}
                     alt="MAX DAILY Ube Matcha Cloud"
                     loading="lazy"
                     decoding="async"

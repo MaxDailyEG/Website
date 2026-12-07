@@ -25,7 +25,7 @@ export function SocialHubModal({ isOpen, onClose, settings }: SocialHubModalProp
   const [reviewData, setReviewData] = useState<LiveReviewData>({ configured: false });
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || process.env.NEXT_PUBLIC_GITHUB_PAGES === "true") return;
     let cancelled = false;
     fetch("/api/integrations/google-reviews")
       .then((r) => (r.ok ? r.json() : { configured: false }))

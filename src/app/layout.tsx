@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, IBM_Plex_Mono, Montserrat } from "next/font/google";
 import Script from "next/script";
+import { assetUrl } from "@/lib/assets";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -81,7 +82,14 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${montserrat.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="antialiased selection:bg-[#B5854B]/25 selection:text-[#141312]">
+      <body
+        style={
+          {
+            "--paper-texture-url": `url("${assetUrl("/branding/paper-texture.webp")}")`,
+          } as React.CSSProperties
+        }
+        className="antialiased selection:bg-[#B5854B]/25 selection:text-[#141312]"
+      >
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-[#141312] focus:text-[#FAF6EE] focus:text-xs focus:font-semibold"

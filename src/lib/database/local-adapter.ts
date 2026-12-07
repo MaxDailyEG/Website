@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createInitialStorefrontData } from "@/data/seed";
+import { assetUrl } from "@/lib/assets";
 import type {
   ActivityLogEntry,
   Category,
@@ -90,18 +91,37 @@ export const localAdapter = {
     const activeCatIds = new Set(store.categories.filter((c) => c.isActive).map((c) => c.id));
     return {
       ...store,
+      settings: {
+        ...store.settings,
+        logoUrl: assetUrl(store.settings.logoUrl),
+        logoLightUrl: assetUrl(store.settings.logoLightUrl),
+        heroImageUrl: assetUrl(store.settings.heroImageUrl),
+      },
+      panels: {
+        brand_story: {
+          ...store.panels.brand_story,
+          imageUrl: assetUrl(store.panels.brand_story.imageUrl),
+        },
+        coffee_experience: {
+          ...store.panels.coffee_experience,
+          imageUrl: assetUrl(store.panels.coffee_experience.imageUrl),
+        },
+      },
       categories: store.categories
         .filter((c) => c.isActive)
-        .sort((a, b) => a.sortOrder - b.sortOrder),
+        .sort((a, b) => a.sortOrder - b.sortOrder)
+        .map((c) => ({ ...c, imageUrl: assetUrl(c.imageUrl) })),
       products: store.products
         .filter((p) => p.availability !== "hidden" && activeCatIds.has(p.categoryId))
-        .sort((a, b) => a.sortOrder - b.sortOrder),
+        .sort((a, b) => a.sortOrder - b.sortOrder)
+        .map((p) => ({ ...p, imageUrl: assetUrl(p.imageUrl) })),
       extras: store.extras
         .filter((e) => e.isActive)
         .sort((a, b) => a.sortOrder - b.sortOrder),
       insidePosts: store.insidePosts
         .filter((post) => post.isActive)
-        .sort((a, b) => Number(b.isPinned) - Number(a.isPinned) || a.sortOrder - b.sortOrder),
+        .sort((a, b) => Number(b.isPinned) - Number(a.isPinned) || a.sortOrder - b.sortOrder)
+        .map((post) => ({ ...post, imageUrl: assetUrl(post.imageUrl) })),
     };
   },
 

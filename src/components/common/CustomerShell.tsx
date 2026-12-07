@@ -74,12 +74,14 @@ export function CustomerShell({
               >
                 <span>FULL MENU</span>
               </Link>
-              <Link
-                href="/admin"
-                className="min-h-11 px-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] text-[#625D57] hover:text-[#141312] flex items-center transition"
-              >
-                Admin
-              </Link>
+              {process.env.NEXT_PUBLIC_GITHUB_PAGES !== "true" && (
+                <Link
+                  href="/admin"
+                  className="min-h-11 px-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] text-[#625D57] hover:text-[#141312] flex items-center transition"
+                >
+                  Admin
+                </Link>
+              )}
             </div>
           </div>
 

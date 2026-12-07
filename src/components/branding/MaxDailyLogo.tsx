@@ -1,4 +1,5 @@
 import React from "react";
+import { assetUrl } from "@/lib/assets";
 
 interface MaxDailyLogoProps {
   variant?: "default" | "light" | "monochrome";
@@ -21,7 +22,7 @@ export function MaxDailyLogo({
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={customLogoUrl}
+        src={assetUrl(customLogoUrl)}
         alt="MAX DAILY"
         className={`object-contain select-none ${className}`}
       />

@@ -25,7 +25,7 @@
     content: "";
     position: fixed;
     inset: 0;
-    background-image: url("/branding/paper-texture.webp");
+    background-image: var(--paper-texture-url, url("/branding/paper-texture.webp"));
     background-size: 640px auto;
     background-repeat: repeat;
     opacity: 0.26;
