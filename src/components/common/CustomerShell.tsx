@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { WebsiteSettings } from "@/types/domain";
 import { BottomNav } from "@/components/navigation/BottomNav";
 import { SocialHubModal } from "@/components/social/SocialHubModal";
+import { FloatingSocialDock } from "@/components/social/FloatingSocialDock";
 import { MaxDailyLogo } from "@/components/branding/MaxDailyLogo";
 import { CafeIcon } from "@/components/icons/CafeIcon";
 import { trackEvent } from "@/lib/analytics/tracker";
@@ -91,6 +92,14 @@ export function CustomerShell({
           </div>
         </footer>
       )}
+
+      <FloatingSocialDock
+        hidden={socialOpen}
+        onOpen={() => {
+          trackEvent("social_hub_opened", { source: "floating_dock" });
+          setInternalSocialOpen(true);
+        }}
+      />
 
       <SocialHubModal isOpen={socialOpen} onClose={handleCloseSocial} settings={settings} />
     </div>
