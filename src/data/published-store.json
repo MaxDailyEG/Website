@@ -30,28 +30,28 @@
     "breakfastFooterNote": "All sandwiches come with golden seasoned potato wedges.",
     "drinksCoverTitle": "Drinks & Desserts",
     "drinksCoverSubtitle": "100% Arabica · Pour Over · Ceremonial Matcha · Patisserie",
-    "drinksCoverImageUrl": "/images/menu/ube-matcha-cloud.webp",
-    "instagramUrl": "",
-    "instagramHandle": "Configure Instagram in Admin",
-    "facebookUrl": "",
+    "drinksCoverImageUrl": "/images/menu/blueberry-milkshake.webp",
+    "instagramUrl": "https://www.instagram.com/maxdaily.eg/",
+    "instagramHandle": "@MaxDaily.Eg",
+    "facebookUrl": "https://www.facebook.com/MaxDaily.EG",
     "facebookHandle": "Configure Facebook in Admin",
     "tiktokUrl": "",
-    "googleMapsUrl": "",
-    "googleReviewsUrl": "",
+    "googleMapsUrl": "https://maps.app.goo.gl/N43FaPy3U2KAswJT9?g_st=ac",
+    "googleReviewsUrl": "https://share.google/ceCmXiLRx8umqWh9t",
     "googlePlaceId": "",
     "whatsappUrl": "",
     "whatsappNumber": "",
-    "phone": "",
-    "addressLine1": "Address pending configuration in Admin Settings",
-    "addressLine2": "",
-    "openingHours": "Opening hours pending configuration in Admin Settings",
+    "phone": "+201095602787",
+    "addressLine1": "waiting for your visit",
+    "addressLine2": "Elmahalla Elkobra",
+    "openingHours": "From 10:00 AM TO 2:00 AM",
     "wifiNetwork": "",
     "wifiPassword": "",
     "socialWelcomeTitle": "Connect With MAX DAILY",
     "socialWelcomeBody": "Follow daily pours, fresh artisan bakes, directions, and guest reviews from our café counter hub.",
     "businessInfoVerified": false,
     "ga4MeasurementId": "",
-    "updatedAt": "2026-12-07T19:07:03.321Z"
+    "updatedAt": "2026-12-07T19:14:38.161Z"
   },
   "panels": {
     "brand_story": {
@@ -68,7 +68,7 @@
       "imageUrl": "/images/cafe/cafe-story-wall.webp",
       "ctaLabel": "Explore Full Menu",
       "ctaHref": "/menu",
-      "updatedAt": "2026-12-07T19:07:03.330Z"
+      "updatedAt": "2026-12-07T19:14:38.174Z"
     },
     "coffee_experience": {
       "id": "coffee_experience",
@@ -84,7 +84,7 @@
       "imageUrl": "/images/cafe/cafe-espresso-bar.webp",
       "ctaLabel": "Browse Drinks Menu",
       "ctaHref": "/menu?section=drinks",
-      "updatedAt": "2026-12-07T19:07:03.335Z"
+      "updatedAt": "2026-12-07T19:14:38.186Z"
     }
   },
   "categories": [
@@ -2460,5 +2460,5 @@
       "updatedAt": "2026-12-07T12:00:00.000Z"
     }
   ],
-  "exportedAt": "2026-12-07T19:11:05.800Z"
+  "exportedAt": "2026-12-07T19:14:38.210Z"
 }
