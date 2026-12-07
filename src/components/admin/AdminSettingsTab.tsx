@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, KeyRound, Rocket, Save } from "lucide-react";
 import type { ContentPanel, WebsiteSettings } from "@/types/domain";
 import { ImageUploadField } from "@/components/admin/ImageUploadField";
@@ -10,6 +10,7 @@ interface AdminSettingsTabProps {
   panels: Record<"brand_story" | "coffee_experience", ContentPanel>;
   onRefresh: () => Promise<void>;
   onNotify: (msg: string, isError?: boolean) => void;
+  onRegisterBeforePublish?: (fn: (() => Promise<boolean>) | null) => void;
 }
 
 export function AdminSettingsTab({
@@ -17,11 +18,21 @@ export function AdminSettingsTab({
   panels,
   onRefresh,
   onNotify,
+  onRegisterBeforePublish,
 }: AdminSettingsTabProps) {
   const [form, setForm] = useState<WebsiteSettings>({ ...settings });
   const [storyPanel, setStoryPanel] = useState<ContentPanel>({ ...panels.brand_story });
   const [coffeePanel, setCoffeePanel] = useState<ContentPanel>({ ...panels.coffee_experience });
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setForm({ ...settings });
+  }, [settings]);
+
+  useEffect(() => {
+    setStoryPanel({ ...panels.brand_story });
+    setCoffeePanel({ ...panels.coffee_experience });
+  }, [panels]);
 
   // GitHub Deploy Key / Live Publish State
   const [deployRepoUrl, setDeployRepoUrl] = useState("https://github.com/MaxDailyEG/Website.git");
@@ -105,39 +116,62 @@ export function AdminSettingsTab({
     }
   };
 
-  const saveAllSettings = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const persistAllSettings = useCallback(async (): Promise<boolean> => {
     setSaving(true);
     try {
-      const [sRes, p1Res, p2Res] = await Promise.all([
-        fetch("/api/admin/settings", {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(form),
-        }),
-        fetch("/api/admin/panels", {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(storyPanel),
-        }),
-        fetch("/api/admin/panels", {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(coffeePanel),
-        }),
-      ]);
-
-      if (!sRes.ok || !p1Res.ok || !p2Res.ok) {
-        onNotify("Failed saving one or more settings blocks.", true);
-      } else {
-        onNotify("Saved all website settings & story panels.");
-        await onRefresh();
+      const sRes = await fetch("/api/admin/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!sRes.ok) {
+        const err = await sRes.json().catch(() => ({}));
+        onNotify(`Settings error: ${err.error || sRes.status}`, true);
+        return false;
       }
+
+      const p1Res = await fetch("/api/admin/panels", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(storyPanel),
+      });
+      if (!p1Res.ok) {
+        const err = await p1Res.json().catch(() => ({}));
+        onNotify(`Brand Story error: ${err.error || p1Res.status}`, true);
+        return false;
+      }
+
+      const p2Res = await fetch("/api/admin/panels", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(coffeePanel),
+      });
+      if (!p2Res.ok) {
+        const err = await p2Res.json().catch(() => ({}));
+        onNotify(`Coffee Panel error: ${err.error || p2Res.status}`, true);
+        return false;
+      }
+
+      onNotify("Saved all website settings & story panels.");
+      await onRefresh();
+      return true;
     } catch {
       onNotify("Network error saving settings.", true);
+      return false;
     } finally {
       setSaving(false);
     }
+  }, [form, storyPanel, coffeePanel, onNotify, onRefresh]);
+
+  useEffect(() => {
+    if (!onRegisterBeforePublish) return;
+    onRegisterBeforePublish(persistAllSettings);
+    return () => onRegisterBeforePublish(null);
+  }, [onRegisterBeforePublish, persistAllSettings]);
+
+  const saveAllSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await persistAllSettings();
   };
 
   return (

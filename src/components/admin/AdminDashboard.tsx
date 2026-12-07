@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ExternalLink, LogOut, Rocket } from "lucide-react";
@@ -39,6 +39,11 @@ export function AdminDashboard({
   const [activeTab, setActiveTab] = useState<AdminTabKey>(initialTab);
   const [publishing, setPublishing] = useState(false);
   const [toast, setToast] = useState<{ msg: string; isError?: boolean } | null>(null);
+  const beforePublishRef = useRef<(() => Promise<boolean>) | null>(null);
+
+  const registerBeforePublish = useCallback((fn: (() => Promise<boolean>) | null) => {
+    beforePublishRef.current = fn;
+  }, []);
 
   const notify = useCallback((msg: string, isError = false) => {
     setToast({ msg, isError });
@@ -72,6 +77,13 @@ export function AdminDashboard({
   const handlePublishLive = async () => {
     setPublishing(true);
     try {
+      if (beforePublishRef.current) {
+        const savedOk = await beforePublishRef.current();
+        if (!savedOk) {
+          setPublishing(false);
+          return;
+        }
+      }
       const res = await fetch("/api/admin/deploy", { method: "POST" });
       const data = await res.json();
       if (!res.ok) {
@@ -196,6 +208,7 @@ export function AdminDashboard({
             panels={store.panels}
             onRefresh={refreshStore}
             onNotify={notify}
+            onRegisterBeforePublish={registerBeforePublish}
           />
         )}
       </main>
