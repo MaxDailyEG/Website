@@ -41,9 +41,9 @@ jobs:
       - name: Build static site
         env:
           GITHUB_PAGES: "true"
-          NEXT_PUBLIC_BASE_PATH: "/WEBSITE"
+          NEXT_PUBLIC_BASE_PATH: "/Website"
           NEXT_PUBLIC_GITHUB_PAGES: "true"
-          NEXT_PUBLIC_SITE_URL: "https://maxdailycafe.github.io/WEBSITE"
+          NEXT_PUBLIC_SITE_URL: "https://maxdailyeg.github.io/Website"
         run: npm run build && touch out/.nojekyll
 
       - name: Upload GitHub Pages artifact

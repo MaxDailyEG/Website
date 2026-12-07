@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   ...(isGithubPages
     ? {
         output: "export",
-        basePath: "/WEBSITE",
+        basePath: "/Website",
         trailingSlash: true,
         images: {
           unoptimized: true,
