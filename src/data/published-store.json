@@ -51,7 +51,7 @@
     "socialWelcomeBody": "Follow daily pours, fresh artisan bakes, directions, and guest reviews from our café counter hub.",
     "businessInfoVerified": false,
     "ga4MeasurementId": "",
-    "updatedAt": "2026-12-07T12:00:00.000Z"
+    "updatedAt": "2026-12-07T19:07:03.321Z"
   },
   "panels": {
     "brand_story": {
@@ -68,7 +68,7 @@
       "imageUrl": "/images/cafe/cafe-story-wall.webp",
       "ctaLabel": "Explore Full Menu",
       "ctaHref": "/menu",
-      "updatedAt": "2026-12-07T18:56:12.445Z"
+      "updatedAt": "2026-12-07T19:07:03.330Z"
     },
     "coffee_experience": {
       "id": "coffee_experience",
@@ -84,7 +84,7 @@
       "imageUrl": "/images/cafe/cafe-espresso-bar.webp",
       "ctaLabel": "Browse Drinks Menu",
       "ctaHref": "/menu?section=drinks",
-      "updatedAt": "2026-12-07T18:56:12.452Z"
+      "updatedAt": "2026-12-07T19:07:03.335Z"
     }
   },
   "categories": [
@@ -2460,5 +2460,5 @@
       "updatedAt": "2026-12-07T12:00:00.000Z"
     }
   ],
-  "exportedAt": "2026-12-07T18:59:47.652Z"
+  "exportedAt": "2026-12-07T19:11:05.800Z"
 }
