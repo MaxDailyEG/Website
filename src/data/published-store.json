@@ -11,7 +11,7 @@
     "currency": "EGP",
     "logoUrl": "",
     "logoLightUrl": "",
-    "heroImageUrl": "/images/cafe/cafe-main-interior.webp",
+    "heroImageUrl": "/images/cafe/cafe-luxury-hero.webp",
     "introEnabled": true,
     "introDurationMs": 2600,
     "introEyebrow": "SPECIALTY COFFEE · ARTISAN BAKERY",
@@ -52,7 +52,7 @@
     "socialWelcomeBody": "Follow daily pours, fresh artisan bakes, directions, and guest reviews from our café counter hub.",
     "businessInfoVerified": true,
     "ga4MeasurementId": "",
-    "updatedAt": "2026-12-07T19:44:56.623Z"
+    "updatedAt": "2026-12-08T08:50:23.443Z"
   },
   "panels": {
     "brand_story": {
@@ -69,7 +69,7 @@
       "imageUrl": "/images/cafe/cafe-story-wall.webp",
       "ctaLabel": "Explore Full Menu",
       "ctaHref": "/menu",
-      "updatedAt": "2026-12-07T19:44:56.637Z"
+      "updatedAt": "2026-12-08T08:50:23.464Z"
     },
     "coffee_experience": {
       "id": "coffee_experience",
@@ -85,7 +85,7 @@
       "imageUrl": "/images/cafe/cafe-espresso-bar.webp",
       "ctaLabel": "Browse Drinks Menu",
       "ctaHref": "/menu?section=drinks",
-      "updatedAt": "2026-12-07T19:44:56.647Z"
+      "updatedAt": "2026-12-08T08:50:23.478Z"
     }
   },
   "categories": [
@@ -2461,5 +2461,5 @@
       "updatedAt": "2026-12-07T12:00:00.000Z"
     }
   ],
-  "exportedAt": "2026-12-07T20:36:29.087Z"
+  "exportedAt": "2026-12-08T08:50:23.497Z"
 }
