@@ -261,7 +261,7 @@ export function MenuExperience({ data }: MenuExperienceProps) {
                     decoding="async"
                     animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
                     transition={{ duration: 4.5, delay: 0.35, repeat: Infinity, ease: "easeInOut" }}
-                    className="w-36 sm:w-44 h-auto object-contain absolute right-1 -bottom-2 group-hover:scale-108 transition duration-300 pointer-events-none drop-shadow-lg"
+                    className="w-28 sm:w-34 h-auto object-contain absolute right-2 bottom-1 group-hover:scale-108 transition duration-300 pointer-events-none drop-shadow-lg"
                   />
                 </button>
               </TiltInteractiveCard>

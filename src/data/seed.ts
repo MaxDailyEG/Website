@@ -34,7 +34,7 @@ export const INITIAL_SETTINGS: WebsiteSettings = {
 
   homeHeroTitle: "A Daily Dose of Positivity.",
   homeHeroSubtitle:
-    "Freshly pulled 100% Arabica espresso, ceremonial matcha clouds, artisan croissants, and toasted sourdough plates — served beneath warm rattan light.",
+    "Freshly pulled espresso, ceremonial matcha clouds, artisan croissants, and toasted sourdough plates — served beneath warm rattan light.",
   homeBannerImageUrl: "/images/cafe/cafe-luxury-hero.webp",
   insideSectionEyebrow: "INSIDE MAX DAILY",
   insideSectionTitle: "Latest News, Stories & Café Moments",
@@ -45,7 +45,7 @@ export const INITIAL_SETTINGS: WebsiteSettings = {
   breakfastCoverImageUrl: "/images/menu/smoked-turkey-bagel.webp",
   breakfastFooterNote: "All sandwiches come with golden seasoned potato wedges.",
   drinksCoverTitle: "Drinks & Desserts",
-  drinksCoverSubtitle: "100% Arabica · Pour Over · Ceremonial Matcha · Patisserie",
+  drinksCoverSubtitle: "Specialty Coffee · Pour Over · Ceremonial Matcha · Patisserie",
   drinksCoverImageUrl: "/images/menu/ube-matcha-cloud.webp",
 
   // Unconfirmed business details remain clearly marked editable placeholders per project rules
@@ -96,7 +96,7 @@ export const INITIAL_PANELS: Record<"brand_story" | "coffee_experience", Content
     id: "coffee_experience",
     eyebrow: "BEHIND THE BAR",
     title: "Crafted at the Espresso & Pour-Over Bar",
-    quote: "100% Arabica · Freshly Prepared",
+    quote: "Specialty Coffee · Freshly Prepared",
     body: "From classic espresso extractions and manual V60 pour-overs to ceremonial matcha clouds, house refreshers, and artisan desserts, every cup is prepared to order at our granite bar.",
     highlights: [
       "Espresso, Cortado, Flat White & Signature Lattes",
@@ -225,7 +225,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     name: "Hot Drinks",
     slug: "hot-drinks",
     menuType: "drinks",
-    description: "100% Arabica espresso classics, traditional coffees, fine tea, and rich hot chocolate.",
+    description: "Espresso classics, traditional coffees, fine tea, and rich hot chocolate.",
     imageUrl: "/images/menu/spanish-latte.webp",
     iconSlug: "cat-hot-drinks",
     sortOrder: 1,

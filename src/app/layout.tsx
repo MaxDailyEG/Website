@@ -35,14 +35,14 @@ export const metadata: Metadata = {
     template: "%s | MAX DAILY",
   },
   description:
-    "But First, Max Daily. Explore freshly prepared breakfast bagels, croissants, 100% Arabica specialty coffee, ceremonial matcha, artisan desserts, and latest café stories.",
+    "But First, Max Daily. Explore freshly prepared breakfast bagels, croissants, specialty coffee, ceremonial matcha, artisan desserts, and latest café stories.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "MAX DAILY — Specialty Coffee · Artisan Bakery",
     description:
-      "Freshly prepared breakfast plates, 100% Arabica specialty coffee, ceremonial matcha, interactive tasting menu, and Inside Max Daily stories.",
+      "Freshly prepared breakfast plates, specialty coffee, ceremonial matcha, interactive tasting menu, and Inside Max Daily stories.",
     url: siteUrl,
     siteName: "MAX DAILY",
     type: "website",

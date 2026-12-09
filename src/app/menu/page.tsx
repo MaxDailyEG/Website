@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Menu — Breakfast, Specialty Coffee & Matcha",
   description:
-    "Explore MAX DAILY's freshly prepared breakfast bagels, sourdough plates, croissants, 100% Arabica espresso, V60 pour over, ceremonial matcha, refreshers, and desserts.",
+    "Explore MAX DAILY's freshly prepared breakfast bagels, sourdough plates, croissants, specialty espresso, V60 pour over, ceremonial matcha, refreshers, and desserts.",
   alternates: {
     canonical: "/menu",
   },

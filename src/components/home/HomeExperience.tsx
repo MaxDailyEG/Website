@@ -165,7 +165,7 @@ export function HomeExperience({ data }: HomeExperienceProps) {
         <EditorialMarqueeBand
           items={[
             settings.sloganPrimary,
-            "100% Arabica Specialty Coffee",
+            "Specialty Coffee",
             "Artisan Bakery & All-Day Plates",
             settings.sloganSecondary,
             "Ceremonial Matcha & Hand-Poured V60",
@@ -177,10 +177,7 @@ export function HomeExperience({ data }: HomeExperienceProps) {
           <EditorialSectionReveal>
             <div className="flex items-end justify-between mb-4 px-1">
               <div>
-                <p className="font-mono-ledger text-[11px] font-medium uppercase tracking-[0.18em] text-[#77583C]">
-                  [CHAPTERS // FRESHLY PREPARED DAILY]
-                </p>
-                <h2 className="font-editorial italic text-2xl sm:text-3xl font-semibold text-[#141312] mt-0.5">
+                <h2 className="font-editorial italic text-2xl sm:text-3xl font-semibold text-[#141312]">
                   Discover Our Menus
                 </h2>
               </div>
@@ -269,7 +266,7 @@ export function HomeExperience({ data }: HomeExperienceProps) {
                     decoding="async"
                     animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
                     transition={{ duration: 4.5, delay: 0.4, repeat: Infinity, ease: "easeInOut" }}
-                    className="w-32 sm:w-36 h-auto object-contain absolute right-1 -bottom-2 group-hover:scale-108 group-hover:rotate-2 transition duration-300 pointer-events-none drop-shadow-md"
+                    className="w-24 sm:w-28 h-auto object-contain absolute right-2 bottom-1 group-hover:scale-108 group-hover:rotate-2 transition duration-300 pointer-events-none drop-shadow-md"
                   />
                 </Link>
               </TiltInteractiveCard>
@@ -283,10 +280,7 @@ export function HomeExperience({ data }: HomeExperienceProps) {
             <EditorialSectionReveal>
               <div className="flex items-end justify-between mb-3.5 px-1">
                 <div>
-                  <p className="font-mono-ledger text-[11px] font-medium uppercase tracking-[0.18em] text-[#77583C]">
-                    [HOUSE HIGHLIGHTS // 06 SIGNATURES]
-                  </p>
-                  <h2 className="font-editorial italic text-2xl sm:text-3xl font-semibold text-[#141312] mt-0.5">
+                  <h2 className="font-editorial italic text-2xl sm:text-3xl font-semibold text-[#141312]">
                     Signature Selections
                   </h2>
                 </div>
@@ -299,54 +293,61 @@ export function HomeExperience({ data }: HomeExperienceProps) {
               </div>
             </EditorialSectionReveal>
 
-            <div className="flex gap-4 overflow-x-auto no-scrollbar pt-3 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3">
+            <div className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory pt-4 pb-4 -mx-4 px-5 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3">
               {featuredProducts.map((item, idx) => {
                 const modelCode = `MD-${String(idx + 1).padStart(2, "0")}`;
+                const tiltAngle = idx % 2 === 0 ? -2.2 : 2.2;
                 return (
                   <motion.div
                     key={item.id}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 20, rotate: tiltAngle * 1.4 }}
+                    whileInView={{ opacity: 1, y: 0, rotate: tiltAngle }}
+                    whileHover={prefersReducedMotion ? undefined : { rotate: 0, y: -5, scale: 1.02 }}
+                    whileTap={prefersReducedMotion ? undefined : { scale: 0.96, rotate: 0 }}
                     viewport={{ once: true, margin: "-40px" }}
-                    transition={{ duration: 0.5, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                    className="shrink-0 w-[252px] sm:w-auto"
+                    transition={{
+                      duration: 0.5,
+                      delay: idx * 0.06,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="shrink-0 w-[196px] sm:w-auto snap-center"
                   >
-                    <TiltInteractiveCard intensity={6} className="h-full">
-                      {/* ICHIBAN 266×352 Portrait Model Showcase Card with Out-of-Bounds Hover Cutout */}
+                    <TiltInteractiveCard intensity={5} className="h-full">
+                      {/* Portrait Model Showcase Card (compact on mobile, angled swipe deck) */}
                       <Link
                         href={`/product/${item.slug}`}
                         onClick={() =>
                           trackEvent("product_viewed", { slug: item.slug, source: "home_featured" })
                         }
-                        className="relative h-full min-h-[328px] rounded-[24px] bg-[#FAF6EE] border border-[#B5854B]/38 p-4 flex flex-col justify-between hover:border-[#141312] transition studio-hairline-grid group overflow-visible"
+                        className="relative h-full min-h-[252px] sm:min-h-[305px] rounded-[22px] bg-[#FAF6EE] border border-[#B5854B]/38 p-3 sm:p-4 flex flex-col justify-between hover:border-[#141312] transition studio-hairline-grid group overflow-visible"
                       >
                         {/* Top Model Code & Meta Tag */}
-                        <div className="relative z-10 flex items-center justify-between gap-2">
-                          <span className="font-mono-ledger text-[10px] font-medium uppercase tracking-[0.18em] text-[#77583C] bg-[#F5EFE2] px-2.5 py-0.5 rounded-full border border-[#B5854B]/30">
+                        <div className="relative z-10 flex items-center justify-between gap-1.5">
+                          <span className="font-mono-ledger text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.16em] text-[#77583C] bg-[#F5EFE2] px-2 py-0.5 rounded-full border border-[#B5854B]/30">
                             {modelCode}
                           </span>
                           {item.badge ? (
-                            <span className="font-mono-ledger text-[9px] font-medium uppercase tracking-[0.16em] text-[#163828] bg-[#E2EBE5] px-2.5 py-0.5 rounded-full">
+                            <span className="font-mono-ledger text-[8px] sm:text-[9px] font-medium uppercase tracking-[0.14em] text-[#163828] bg-[#E2EBE5] px-2 py-0.5 rounded-full">
                               {item.badge}
                             </span>
                           ) : (
-                            <span className="font-mono-ledger text-[9px] uppercase tracking-[0.16em] text-[#625D57]">
-                              META · {item.currency}
+                            <span className="font-mono-ledger text-[8px] sm:text-[9px] uppercase tracking-[0.14em] text-[#625D57]">
+                              {item.currency}
                             </span>
                           )}
                         </div>
 
                         {/* Oversized Background Ghost Code + Out-of-Bounds Floating Cutout */}
-                        <div className="relative h-44 flex items-center justify-center my-1">
+                        <div className="relative h-32 sm:h-42 flex items-center justify-center my-1">
                           <span
                             aria-hidden="true"
-                            className="pointer-events-none select-none absolute font-ui font-bold text-6xl tracking-[-0.06em] text-[#141312]/[0.05]"
+                            className="pointer-events-none select-none absolute font-ui font-bold text-5xl sm:text-6xl tracking-[-0.06em] text-[#141312]/[0.05]"
                           >
                             {modelCode}
                           </span>
                           <div
                             aria-hidden="true"
-                            className="absolute w-28 h-28 rounded-full bg-[#E9DFCE]/70 blur-lg group-hover:scale-125 transition duration-500"
+                            className="absolute w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-[#E9DFCE]/70 blur-lg group-hover:scale-125 transition duration-500"
                           />
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
@@ -354,17 +355,17 @@ export function HomeExperience({ data }: HomeExperienceProps) {
                             alt={item.name}
                             loading="lazy"
                             decoding="async"
-                            className="relative z-10 max-h-42 w-auto object-contain group-hover:-translate-y-3 group-hover:scale-110 transition duration-300 drop-shadow-[0_18px_22px_rgba(20,19,18,0.18)]"
+                            className="relative z-10 max-h-28 sm:max-h-40 w-auto object-contain group-hover:-translate-y-2.5 group-hover:scale-108 transition duration-300 drop-shadow-[0_14px_18px_rgba(20,19,18,0.18)]"
                           />
                         </div>
 
                         {/* Bottom Technical & Editorial Spec Footer */}
-                        <div className="relative z-10 pt-3 border-t border-[#B5854B]/28 bg-[#FAF6EE]/90 backdrop-blur-xs rounded-b-xl">
-                          <div className="flex items-baseline justify-between gap-2">
-                            <h3 className="text-sm font-bold text-[#141312] leading-snug line-clamp-1">
+                        <div className="relative z-10 pt-2.5 border-t border-[#B5854B]/28 bg-[#FAF6EE]/90 backdrop-blur-xs rounded-b-xl">
+                          <div className="flex items-baseline justify-between gap-1.5">
+                            <h3 className="text-xs sm:text-sm font-bold text-[#141312] leading-snug line-clamp-1">
                               {item.name}
                             </h3>
-                            <span className="font-mono-ledger text-xs font-medium text-[#77583C] shrink-0">
+                            <span className="font-mono-ledger text-[11px] sm:text-xs font-medium text-[#77583C] shrink-0">
                               {item.secondaryPrice
                                 ? `${item.price}/${item.secondaryPrice}`
                                 : item.price}{" "}
@@ -372,7 +373,7 @@ export function HomeExperience({ data }: HomeExperienceProps) {
                             </span>
                           </div>
                           {(item.subtitleNote || item.description) && (
-                            <p className="mt-1 font-editorial italic text-xs text-[#625D57] line-clamp-1">
+                            <p className="mt-0.5 font-editorial italic text-[11px] sm:text-xs text-[#625D57] line-clamp-1">
                               {item.subtitleNote || item.description}
                             </p>
                           )}
