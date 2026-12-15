@@ -2410,10 +2410,10 @@
       "ctaLabel": "Plan Your Visit",
       "ctaHref": "/visit",
       "isPinned": true,
-      "isActive": true,
+      "isActive": false,
       "sortOrder": 1,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-15T15:43:50.728Z"
     },
     {
       "id": "post-espresso-craft",
@@ -2425,10 +2425,10 @@
       "ctaLabel": "Explore Hot & Iced Coffee",
       "ctaHref": "/menu?section=drinks",
       "isPinned": false,
-      "isActive": true,
+      "isActive": false,
       "sortOrder": 2,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T18:29:41.439Z"
+      "updatedAt": "2026-12-15T15:43:52.164Z"
     },
     {
       "id": "post-syrups-signatures",
@@ -2440,10 +2440,10 @@
       "ctaLabel": "Browse Signatures",
       "ctaHref": "/menu?section=drinks",
       "isPinned": false,
-      "isActive": true,
+      "isActive": false,
       "sortOrder": 3,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-15T15:43:54.132Z"
     },
     {
       "id": "post-enjoy-life-corner",
@@ -2455,11 +2455,11 @@
       "ctaLabel": "View Breakfast Plates",
       "ctaHref": "/menu?section=breakfast",
       "isPinned": false,
-      "isActive": true,
+      "isActive": false,
       "sortOrder": 4,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-15T15:43:53.281Z"
     }
   ],
-  "exportedAt": "2026-12-09T10:15:49.113Z"
+  "exportedAt": "2026-12-15T15:43:59.984Z"
 }
