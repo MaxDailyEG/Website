@@ -44,7 +44,7 @@
     "whatsappNumber": "",
     "phone": "+201095602787",
     "addressLine1": "waiting for your visit",
-    "addressLine2": "Elmahalla Elkobra",
+    "addressLine2": "Khaled Ibn El-Waleed St., El-Mahalla El-Kubra",
     "openingHours": "From 10:00 AM TO 2:00 AM",
     "wifiNetwork": "",
     "wifiPassword": "",
@@ -53,7 +53,7 @@
     "visitBannerImageUrl": "/uploads/gemini-generated-gif-w02gfow02gfow02g-mxow7z4n.webp",
     "businessInfoVerified": true,
     "ga4MeasurementId": "",
-    "updatedAt": "2026-12-15T16:05:40.499Z"
+    "updatedAt": "2026-12-15T16:59:22.751Z"
   },
   "panels": {
     "brand_story": {
@@ -70,7 +70,7 @@
       "imageUrl": "/images/cafe/cafe-story-wall.webp",
       "ctaLabel": "Explore Full Menu",
       "ctaHref": "/menu",
-      "updatedAt": "2026-12-15T16:05:40.515Z"
+      "updatedAt": "2026-12-15T16:59:22.767Z"
     },
     "coffee_experience": {
       "id": "coffee_experience",
@@ -86,7 +86,7 @@
       "imageUrl": "/uploads/gemini-generated-gif-w02gfow02gfow02g-mxovn9th.webp",
       "ctaLabel": "Browse Drinks Menu",
       "ctaHref": "/menu?section=drinks",
-      "updatedAt": "2026-12-15T16:05:40.526Z"
+      "updatedAt": "2026-12-15T16:59:22.782Z"
     }
   },
   "categories": [
@@ -2462,5 +2462,5 @@
       "updatedAt": "2026-12-15T15:43:53.281Z"
     }
   ],
-  "exportedAt": "2026-12-15T16:05:40.545Z"
+  "exportedAt": "2026-12-15T16:59:22.811Z"
 }
