@@ -122,6 +122,7 @@ export const localAdapter = {
         homeBannerImageUrl: assetUrl(store.settings.homeBannerImageUrl),
         breakfastCoverImageUrl: assetUrl(store.settings.breakfastCoverImageUrl),
         drinksCoverImageUrl: assetUrl(store.settings.drinksCoverImageUrl),
+        visitBannerImageUrl: assetUrl(store.settings.visitBannerImageUrl),
       },
       panels: {
         brand_story: {

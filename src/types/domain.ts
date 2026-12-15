@@ -154,6 +154,7 @@ export interface WebsiteSettings {
   wifiPassword: string;
   socialWelcomeTitle: string;
   socialWelcomeBody: string;
+  visitBannerImageUrl: string;
   businessInfoVerified: boolean;
 
   // Analytics

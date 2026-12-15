@@ -145,6 +145,7 @@ export const settingsInputSchema = z.object({
   wifiPassword: z.string().trim().max(100),
   socialWelcomeTitle: z.string().trim().max(160),
   socialWelcomeBody: z.string().trim().max(400),
+  visitBannerImageUrl: z.string().trim().max(500),
   businessInfoVerified: z.boolean(),
   ga4MeasurementId: z.string().trim().max(60),
 });

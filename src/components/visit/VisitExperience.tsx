@@ -57,7 +57,7 @@ export function VisitExperience({ data }: VisitExperienceProps) {
           <div className="relative rounded-[28px] overflow-hidden border border-[#B5854B]/45 bg-[#141312] aspect-[16/10] sm:aspect-[16/7]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={assetUrl("/images/cafe/cafe-espresso-bar.webp")}
+              src={settings.visitBannerImageUrl || assetUrl("/images/cafe/cafe-espresso-bar.webp")}
               alt="MAX DAILY Espresso Bar Counter"
               fetchPriority="high"
               decoding="async"

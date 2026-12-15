@@ -604,6 +604,14 @@ export function AdminSettingsTab({
             </div>
           </div>
         </div>
+        <div className="pt-2">
+          <ImageUploadField
+            label="Visit Page Banner Photo (.webp)"
+            value={form.visitBannerImageUrl}
+            onChange={(url) => setForm({ ...form, visitBannerImageUrl: url })}
+            helperText="Displayed at the top of /visit (Step Through Our Doors)."
+          />
+        </div>
       </section>
 
       {/* 4. Inside Max Daily Header & Editorial Story Panels */}

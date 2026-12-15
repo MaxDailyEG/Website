@@ -69,6 +69,7 @@ export const INITIAL_SETTINGS: WebsiteSettings = {
   socialWelcomeTitle: "Connect With MAX DAILY",
   socialWelcomeBody:
     "Follow daily pours, fresh artisan bakes, directions, and guest reviews from our café counter hub.",
+  visitBannerImageUrl: "/images/cafe/cafe-espresso-bar.webp",
   businessInfoVerified: false,
 
   ga4MeasurementId: "",
