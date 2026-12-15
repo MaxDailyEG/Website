@@ -52,7 +52,7 @@
     "socialWelcomeBody": "Follow daily pours, fresh artisan bakes, directions, and guest reviews from our café counter hub.",
     "businessInfoVerified": true,
     "ga4MeasurementId": "",
-    "updatedAt": "2026-12-08T08:50:23.443Z"
+    "updatedAt": "2026-12-15T15:49:37.204Z"
   },
   "panels": {
     "brand_story": {
@@ -69,7 +69,7 @@
       "imageUrl": "/images/cafe/cafe-story-wall.webp",
       "ctaLabel": "Explore Full Menu",
       "ctaHref": "/menu",
-      "updatedAt": "2026-12-08T08:50:23.464Z"
+      "updatedAt": "2026-12-15T15:49:37.214Z"
     },
     "coffee_experience": {
       "id": "coffee_experience",
@@ -82,10 +82,10 @@
         "Manual V60 Pour Over (Hot / Iced)",
         "Signatures, Matcha Clouds & House Refreshers"
       ],
-      "imageUrl": "/images/cafe/cafe-espresso-bar.webp",
+      "imageUrl": "/uploads/gemini-generated-gif-w02gfow02gfow02g-mxovn9th.webp",
       "ctaLabel": "Browse Drinks Menu",
       "ctaHref": "/menu?section=drinks",
-      "updatedAt": "2026-12-08T08:50:23.478Z"
+      "updatedAt": "2026-12-15T15:49:37.225Z"
     }
   },
   "categories": [
@@ -2461,5 +2461,5 @@
       "updatedAt": "2026-12-15T15:43:53.281Z"
     }
   ],
-  "exportedAt": "2026-12-15T15:43:59.984Z"
+  "exportedAt": "2026-12-15T15:49:37.244Z"
 }
