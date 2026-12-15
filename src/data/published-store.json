@@ -50,9 +50,10 @@
     "wifiPassword": "",
     "socialWelcomeTitle": "Connect With MAX DAILY",
     "socialWelcomeBody": "Follow daily pours, fresh artisan bakes, directions, and guest reviews from our café counter hub.",
+    "visitBannerImageUrl": "/uploads/gemini-generated-gif-w02gfow02gfow02g-mxow7z4n.webp",
     "businessInfoVerified": true,
     "ga4MeasurementId": "",
-    "updatedAt": "2026-12-15T15:49:37.204Z"
+    "updatedAt": "2026-12-15T16:05:40.499Z"
   },
   "panels": {
     "brand_story": {
@@ -69,7 +70,7 @@
       "imageUrl": "/images/cafe/cafe-story-wall.webp",
       "ctaLabel": "Explore Full Menu",
       "ctaHref": "/menu",
-      "updatedAt": "2026-12-15T15:49:37.214Z"
+      "updatedAt": "2026-12-15T16:05:40.515Z"
     },
     "coffee_experience": {
       "id": "coffee_experience",
@@ -85,7 +86,7 @@
       "imageUrl": "/uploads/gemini-generated-gif-w02gfow02gfow02g-mxovn9th.webp",
       "ctaLabel": "Browse Drinks Menu",
       "ctaHref": "/menu?section=drinks",
-      "updatedAt": "2026-12-15T15:49:37.225Z"
+      "updatedAt": "2026-12-15T16:05:40.526Z"
     }
   },
   "categories": [
@@ -2461,5 +2462,5 @@
       "updatedAt": "2026-12-15T15:43:53.281Z"
     }
   ],
-  "exportedAt": "2026-12-15T15:54:24.386Z"
+  "exportedAt": "2026-12-15T16:05:40.545Z"
 }
