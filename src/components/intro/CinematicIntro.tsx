@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 import type { WebsiteSettings } from "@/types/domain";
 import { MaxDailyLogo } from "@/components/branding/MaxDailyLogo";
 import { CornerOrnaments, MastheadArch } from "@/components/branding/CornerOrnaments";
+import { assetUrl } from "@/lib/assets";
 import { trackEvent } from "@/lib/analytics/tracker";
 
 const INTRO_SESSION_KEY = "max_daily_intro_seen_v1";
@@ -89,8 +90,9 @@ export function CinematicIntro({ settings }: CinematicIntroProps) {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={settings.heroImageUrl || "/images/cafe/cafe-main-interior.webp"}
+              src={assetUrl(settings.heroImageUrl || "/images/cafe/cafe-main-interior.webp")}
               alt=""
+              loading="lazy"
               decoding="async"
               className="w-full h-full object-cover"
             />

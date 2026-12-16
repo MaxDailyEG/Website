@@ -42,6 +42,8 @@ export function AdminSettingsTab({
   const [deployToken, setDeployToken] = useState("");
   const [deploySshKey, setDeploySshKey] = useState("");
   const [hasToken, setHasToken] = useState(false);
+  const [envTokenConfigured, setEnvTokenConfigured] = useState(false);
+  const [isServerlessDeploy, setIsServerlessDeploy] = useState(false);
   const [hasSshKey, setHasSshKey] = useState(false);
   const [lastPublishedAt, setLastPublishedAt] = useState<string | undefined>(undefined);
   const [lastCommitSha, setLastCommitSha] = useState<string | undefined>(undefined);
@@ -58,6 +60,8 @@ export function AdminSettingsTab({
         setDeployLiveUrl(d.liveSiteUrl || "https://maxdailyeg.github.io/Website/");
         setDeployAuthMode(d.authMode || "ssh_key");
         setHasToken(Boolean(d.hasToken));
+        setEnvTokenConfigured(Boolean(d.envTokenConfigured));
+        setIsServerlessDeploy(Boolean(d.isServerless));
         setHasSshKey(Boolean(d.hasSshKey));
         setLastPublishedAt(d.lastPublishedAt);
         setLastCommitSha(d.lastCommitSha);
@@ -85,6 +89,8 @@ export function AdminSettingsTab({
         onNotify(d.error || "Failed saving Deploy Key settings.", true);
       } else {
         setHasToken(Boolean(d.hasToken));
+        setEnvTokenConfigured(Boolean(d.envTokenConfigured));
+        setIsServerlessDeploy(Boolean(d.isServerless));
         setHasSshKey(Boolean(d.hasSshKey));
         setDeployToken("");
         setDeploySshKey("");
@@ -765,19 +771,20 @@ export function AdminSettingsTab({
           <div>
             <h2 className="font-editorial italic text-2xl font-semibold text-[#141312] flex items-center gap-2">
               <KeyRound className="w-5 h-5 text-[#163828]" />
-              <span>6. GitHub Deploy Key & Live Publish</span>
+              <span>6. GitHub Pages Sync &amp; Live Publish</span>
             </h2>
             <p className="text-xs text-[#625D57] mt-0.5">
-              Connect an SSH Deploy Key (with write access) or GitHub Token so clicking{" "}
-              <strong>Publish Live</strong> pushes Admin edits &amp; WebP uploads straight to{" "}
-              <span className="font-mono-ledger">{deployLiveUrl}</span>.
+              Sync Admin edits &amp; WebP uploads straight to{" "}
+              <span className="font-mono-ledger">{deployLiveUrl}</span> via GitHub Actions (~60s rebuild).
             </p>
           </div>
-          {(hasSshKey || hasToken) && (
+          {(hasSshKey || hasToken || envTokenConfigured) && (
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E2EBE5] text-[#163828] text-[11px] font-bold">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>
-                {deployAuthMode === "ssh_key" && hasSshKey
+                {envTokenConfigured
+                  ? "Connected via GITHUB_TOKEN"
+                  : deployAuthMode === "ssh_key" && hasSshKey
                   ? "SSH Deploy Key Saved"
                   : hasToken
                   ? "GitHub Token Saved"
@@ -786,6 +793,29 @@ export function AdminSettingsTab({
             </span>
           )}
         </div>
+
+        {isServerlessDeploy ? (
+          <div className="rounded-2xl bg-[#F5EFE2] border border-[#B5854B]/35 p-4 text-xs text-[#4B4743] space-y-2">
+            <p>
+              <strong className="text-[#141312]">Cloud Sync Mode (Vercel → GitHub Pages):</strong>{" "}
+              {envTokenConfigured
+                ? "GITHUB_TOKEN is active in Vercel. Clicking Publish to GitHub commits src/data/published-store.json to MaxDailyEG/Website (main) and triggers GitHub Pages rebuild."
+                : "Set GITHUB_TOKEN (GitHub Fine-Grained PAT with Contents: Read & Write on MaxDailyEG/Website) in Vercel Project Settings → Environment Variables to enable 1-click GitHub Pages sync."}
+            </p>
+            <div className="flex justify-end pt-1">
+              <button
+                type="button"
+                disabled={publishing}
+                onClick={handlePublishNow}
+                className="min-h-11 px-5 rounded-full bg-[#163828] text-[#FAF6EE] text-xs font-bold uppercase tracking-[0.16em] flex items-center gap-2 hover:bg-[#23503B] disabled:opacity-50 cursor-pointer"
+              >
+                <Rocket className="w-4 h-4 text-[#D6B284]" />
+                <span>{publishing ? "Syncing..." : "Publish to GitHub Now"}</span>
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
@@ -916,6 +946,8 @@ export function AdminSettingsTab({
             </button>
           </div>
         </div>
+          </>
+        )}
       </section>
 
       <div className="sticky bottom-4 z-20 flex justify-end">

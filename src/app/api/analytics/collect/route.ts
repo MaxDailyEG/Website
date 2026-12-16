@@ -18,11 +18,38 @@ const collectSchema = z.object({
 
 const BOT_UA_PATTERN = /bot|crawler|spider|headless|lighthouse|preview|curl|wget|python-requests/i;
 
+function getCorsHeaders(req: NextRequest): Record<string, string> {
+  const origin = req.headers.get("origin") || "";
+  const allowedOrigin =
+    /^https:\/\/([a-z0-9-]+\.)?github\.io$/i.test(origin) ||
+    /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin) ||
+    /^http:\/\/localhost(:\d+)?$/i.test(origin)
+      ? origin
+      : "https://maxdailyeg.github.io";
+
+  return {
+    "Access-Control-Allow-Origin": allowedOrigin,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
+
+export async function OPTIONS(req: NextRequest) {
+  return new NextResponse(null, {
+    status: 204,
+    headers: getCorsHeaders(req),
+  });
+}
+
 export async function POST(req: NextRequest) {
+  const corsHeaders = getCorsHeaders(req);
+
   try {
     const ua = req.headers.get("user-agent") || "";
     if (BOT_UA_PATTERN.test(ua)) {
-      return new NextResponse(null, { status: 204 });
+      return new NextResponse(null, { status: 204, headers: corsHeaders });
     }
 
     const ip =
@@ -32,17 +59,28 @@ export async function POST(req: NextRequest) {
 
     const rl = checkRateLimit(`analytics:${ip}`, 120, 60_000);
     if (!rl.allowed) {
-      return NextResponse.json({ error: "Rate limited" }, { status: 429 });
+      return NextResponse.json({ error: "Rate limited" }, { status: 429, headers: corsHeaders });
     }
 
-    const body = await req.json().catch(() => null);
+    // Parse raw text so cross-origin text/plain sendBeacon calls work without CORS preflight
+    const rawText = await req.text().catch(() => "");
+    let body: unknown = null;
+    try {
+      body = rawText ? JSON.parse(rawText) : null;
+    } catch {
+      body = null;
+    }
+
     const parsed = collectSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid analytics payload" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid analytics payload" },
+        { status: 400, headers: corsHeaders }
+      );
     }
 
     if (parsed.data.path.startsWith("/admin")) {
-      return new NextResponse(null, { status: 204 });
+      return new NextResponse(null, { status: 204, headers: corsHeaders });
     }
 
     await recordAnalyticsEvent({
@@ -55,8 +93,11 @@ export async function POST(req: NextRequest) {
       meta: parsed.data.params,
     });
 
-    return NextResponse.json({ ok: true }, { status: 201 });
+    return NextResponse.json({ ok: true }, { status: 201, headers: corsHeaders });
   } catch {
-    return NextResponse.json({ error: "Failed to record event" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to record event" },
+      { status: 500, headers: corsHeaders }
+    );
   }
 }

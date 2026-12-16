@@ -57,8 +57,8 @@ export async function POST(req: NextRequest) {
 
     const webpBuffer = await sharp(rawBuffer)
       .rotate()
-      .resize({ width: 1400, height: 1400, fit: "inside", withoutEnlargement: true })
-      .webp({ quality: 84, alphaQuality: 92 })
+      .resize({ width: 1000, height: 1000, fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 80, alphaQuality: 86, effort: 6 })
       .toBuffer();
 
     const baseName = file.name.replace(/\.[^.]+$/, "") || "asset";

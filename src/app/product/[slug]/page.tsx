@@ -7,7 +7,7 @@ import { getRepository } from "@/lib/database/repository";
 import { CustomerShell } from "@/components/common/CustomerShell";
 import { ProductDetailContent } from "@/components/products/ProductDetailContent";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   const data = await getRepository().getPublicStorefront();

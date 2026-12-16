@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getRepository } from "@/lib/database/repository";
 import { VisitExperience } from "@/components/visit/VisitExperience";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Visit & Contact",

@@ -17,3 +17,5 @@ Copy `.env.example` to `.env.local` in the project root (`generic 3d website/`).
 | `NEXT_PUBLIC_GA4_ID` | Recommended | `G-WXSJDV5WPH` (Public) | Google Analytics 4 Measurement ID. Also configurable in `/admin/settings`. |
 | `NEXT_PUBLIC_GTM_ID` | Recommended | `GTM-NNDCGK9M` (Public) | Google Tag Manager Container ID. Also configurable in `/admin/settings`. |
 | `NEXT_PUBLIC_CLARITY_ID` | Recommended | `ztz9jwouoy` (Public) | Microsoft Clarity Project ID for heatmaps & session replays. Also configurable in `/admin/settings`. |
+| `GITHUB_TOKEN` | Option A Sync | *(Server-only)* | GitHub Fine-Grained PAT (`Contents: Read & Write` on `MaxDailyEG/Website`) so clicking **Publish to GitHub** in Vercel `/admin` updates `maxdailyeg.github.io/Website/`. |
+| `NEXT_PUBLIC_ANALYTICS_COLLECT_URL` | Option A Sync | `https://website-three-neon-47.vercel.app/api/analytics/collect` | Public analytics beacon endpoint used by GitHub Pages static builds to report visits to Vercel `/admin/analytics`. |

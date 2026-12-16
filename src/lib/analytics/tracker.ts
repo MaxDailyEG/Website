@@ -31,6 +31,8 @@ declare global {
 }
 
 const VISITOR_KEY = "max_daily_visitor_id_v1";
+const FALLBACK_REMOTE_COLLECT_URL =
+  "https://website-three-neon-47.vercel.app/api/analytics/collect";
 
 export function getAnonymousVisitorId(): string {
   if (typeof window === "undefined") return "server";
@@ -57,14 +59,21 @@ function getDeviceType(): "mobile" | "tablet" | "desktop" {
   return "desktop";
 }
 
+function getCollectEndpoint(): string {
+  if (process.env.NEXT_PUBLIC_GITHUB_PAGES === "true") {
+    return process.env.NEXT_PUBLIC_ANALYTICS_COLLECT_URL || FALLBACK_REMOTE_COLLECT_URL;
+  }
+  return "/api/analytics/collect";
+}
+
 function dispatchBeacon(
   event: AnalyticsEventName,
   params?: Record<string, string | number | boolean>
 ) {
   if (typeof window === "undefined") return;
-  if (process.env.NEXT_PUBLIC_GITHUB_PAGES === "true") return;
   if (window.location.pathname.startsWith("/admin")) return;
 
+  const endpoint = getCollectEndpoint();
   const payload = JSON.stringify({
     event,
     path: window.location.pathname || "/",
@@ -77,14 +86,16 @@ function dispatchBeacon(
 
   try {
     if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
-      const blob = new Blob([payload], { type: "application/json" });
-      navigator.sendBeacon("/api/analytics/collect", blob);
+      // text/plain avoids CORS preflight on cross-origin GitHub Pages -> Vercel beacons
+      const blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
+      navigator.sendBeacon(endpoint, blob);
     } else {
-      fetch("/api/analytics/collect", {
+      fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
         body: payload,
         keepalive: true,
+        mode: "cors",
       }).catch(() => undefined);
     }
   } catch {
@@ -94,7 +105,8 @@ function dispatchBeacon(
 
 /**
  * Privacy-conscious multi-platform event dispatcher.
- * Forwards to GA4, Microsoft Clarity, and our fast built-in Admin Analytics beacon.
+ * Forwards to GA4, Microsoft Clarity, and our fast built-in Admin Analytics beacon
+ * (works from both Vercel and cross-origin GitHub Pages).
  */
 export function trackEvent(
   event: AnalyticsEventName,

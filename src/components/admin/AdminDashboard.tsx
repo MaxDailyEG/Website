@@ -96,9 +96,13 @@ export function AdminDashboard({
       const data = await res.json();
       if (!res.ok) {
         notify(data.error || "Publish failed. Check Deploy Key in Brand & Site CMS.", true);
+      } else if (!data.changed) {
+        notify(
+          `GitHub Pages (${data.commitSha}) is already up to date with your latest edits.`
+        );
       } else {
         notify(
-          `Published (${data.commitSha})! Live site rebuilding at ${data.liveSiteUrl} (~60s).`
+          `Synced to GitHub (${data.commitSha})! maxdailyeg.github.io/Website rebuilding (~60s).`
         );
       }
     } catch {
@@ -125,22 +129,28 @@ export function AdminDashboard({
           </div>
 
           <div className="flex items-center gap-2">
-            {store.storageAdapter === "supabase" ? (
-              <span className="min-h-10 px-3.5 rounded-full bg-[#E2EBE5] border border-[#163828]/25 text-[#163828] text-xs font-bold inline-flex items-center gap-1.5">
+            {store.storageAdapter === "supabase" && (
+              <span className="hidden md:inline-flex min-h-10 px-3 rounded-full bg-[#E2EBE5] border border-[#163828]/25 text-[#163828] text-[11px] font-bold items-center gap-1.5">
                 <Cloud className="w-3.5 h-3.5" />
-                <span>Live Cloud Sync</span>
+                <span>Supabase Cloud</span>
               </span>
-            ) : (
-              <button
-                type="button"
-                disabled={publishing}
-                onClick={handlePublishLive}
-                className="min-h-10 px-3.5 rounded-full bg-[#163828] text-[#FAF6EE] text-xs font-bold flex items-center gap-1.5 hover:bg-[#23503B] disabled:opacity-50 transition cursor-pointer"
-              >
-                <Rocket className="w-3.5 h-3.5 text-[#D6B284]" />
-                <span>{publishing ? "Publishing..." : "Publish Live"}</span>
-              </button>
             )}
+            <button
+              type="button"
+              disabled={publishing}
+              onClick={handlePublishLive}
+              title="Sync current Admin edits to GitHub Pages (maxdailyeg.github.io/Website)"
+              className="min-h-10 px-3.5 rounded-full bg-[#163828] text-[#FAF6EE] text-xs font-bold flex items-center gap-1.5 hover:bg-[#23503B] disabled:opacity-50 transition cursor-pointer"
+            >
+              <Rocket className="w-3.5 h-3.5 text-[#D6B284]" />
+              <span>
+                {publishing
+                  ? "Syncing..."
+                  : store.storageAdapter === "supabase"
+                  ? "Publish to GitHub"
+                  : "Publish Live"}
+              </span>
+            </button>
             <Link
               href="/"
               target="_blank"

@@ -487,7 +487,7 @@ export function MenuExperience({ data }: MenuExperienceProps) {
                     if (catItems.length === 0) return null;
 
                     return (
-                      <section key={cat.id}>
+                      <section key={cat.id} className="cv-auto">
                         <div className="mb-4 pb-2 border-b border-[#B5854B]/35 flex items-center justify-between">
                           <div className="flex items-center gap-2.5">
                             <span className="font-mono-ledger text-[10px] uppercase tracking-[0.16em] text-[#77583C]">
@@ -660,7 +660,7 @@ export function MenuExperience({ data }: MenuExperienceProps) {
                     if (catItems.length === 0) return null;
 
                     return (
-                      <section key={cat.id}>
+                      <section key={cat.id} className="cv-auto">
                         <div className="mb-3 pb-1.5 relative">
                           <h2 className="font-editorial italic text-2xl font-semibold text-[#262422]">
                             {cat.name}

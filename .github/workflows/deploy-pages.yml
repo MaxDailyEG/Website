@@ -33,7 +33,7 @@ jobs:
       - name: Configure static export for GitHub Pages
         run: |
           rm -rf src/app/api src/app/admin src/middleware.ts
-          find src/app -type f -name "*.tsx" -exec sed -i 's/force-dynamic/force-static/g' {} +
+          find src/app -type f -name "*.tsx" -exec sed -i -E 's/force-dynamic/force-static/g; s/export const revalidate = [0-9]+;/export const dynamic = "force-static";/g' {} +
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -44,6 +44,7 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: "/Website"
           NEXT_PUBLIC_GITHUB_PAGES: "true"
           NEXT_PUBLIC_SITE_URL: "https://maxdailyeg.github.io/Website"
+          NEXT_PUBLIC_ANALYTICS_COLLECT_URL: "https://website-three-neon-47.vercel.app/api/analytics/collect"
         run: npm run build && touch out/.nojekyll
 
       - name: Upload GitHub Pages artifact
