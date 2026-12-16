@@ -11,7 +11,9 @@ Copy `.env.example` to `.env.local` in the project root (`generic 3d website/`).
 | `NEXT_PUBLIC_SUPABASE_URL` | Production | *(Empty = Local Mode)* | Supabase project URL (`https://<project>.supabase.co`). Setting this + service key switches the repository to Supabase automatically. |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Production | *(Optional)* | Supabase anonymous public key (governed by read-only RLS policies). |
 | `SUPABASE_SERVICE_ROLE_KEY` | Production | *(Server-only)* | Supabase service role key used exclusively inside protected server-side Admin API routes. Never expose with `NEXT_PUBLIC_`. |
-| `SUPABASE_STORAGE_BUCKET` | Optional | `max-daily-media` | Supabase Storage bucket name for uploaded product, brand, and 360° images. |
+| `SUPABASE_STORAGE_BUCKET` | Optional | `max-daily-media` | Supabase Storage bucket name for uploaded product, Inside Max Daily, and brand WebP images. |
 | `GOOGLE_PLACES_API_KEY` | Optional | *(Server-only)* | Official Google Places API key for live server-side rating lookup (`/api/integrations/google-reviews`). Never exposed to frontend code. |
 | `GOOGLE_PLACE_ID` | Optional | *(Server-only)* | MAX DAILY official Google Maps Place ID (can also be edited in `/admin/settings`). |
-| `NEXT_PUBLIC_GA4_ID` | Optional | *(Optional)* | Google Analytics 4 Measurement ID (`G-XXXXXXXXXX`). |
+| `NEXT_PUBLIC_GA4_ID` | Recommended | `G-WXSJDV5WPH` (Public) | Google Analytics 4 Measurement ID. Also configurable in `/admin/settings`. |
+| `NEXT_PUBLIC_GTM_ID` | Recommended | `GTM-NNDCGK9M` (Public) | Google Tag Manager Container ID. Also configurable in `/admin/settings`. |
+| `NEXT_PUBLIC_CLARITY_ID` | Recommended | `ztz9jwouoy` (Public) | Microsoft Clarity Project ID for heatmaps & session replays. Also configurable in `/admin/settings`. |

@@ -159,6 +159,8 @@ export interface WebsiteSettings {
 
   // Analytics
   ga4MeasurementId: string;
+  gtmContainerId: string;
+  clarityProjectId: string;
   updatedAt: string;
 }
 

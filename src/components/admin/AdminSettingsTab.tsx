@@ -711,20 +711,51 @@ export function AdminSettingsTab({
 
       {/* 5. Analytics */}
       <section className="rounded-[24px] bg-[#FAF6EE] border border-[#B5854B]/40 p-5 sm:p-6 space-y-4">
-        <h2 className="font-editorial italic text-2xl font-semibold text-[#141312]">
-          5. Analytics & Tracking
-        </h2>
-        <div className="max-w-md">
-          <label className="block text-xs font-bold uppercase tracking-wider mb-1">
-            Optional GA4 Measurement ID
-          </label>
-          <input
-            type="text"
-            value={form.ga4MeasurementId}
-            onChange={(e) => setForm({ ...form, ga4MeasurementId: e.target.value })}
-            placeholder="G-XXXXXXXXXX"
-            className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs"
-          />
+        <div>
+          <h2 className="font-editorial italic text-2xl font-semibold text-[#141312]">
+            5. Analytics &amp; Tracking
+          </h2>
+          <p className="text-xs text-[#625D57] mt-0.5">
+            Loaded non-blocking across all customer pages (excluded from /admin) and paired with the built-in Visitor Counter.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
+              GA4 Measurement ID
+            </label>
+            <input
+              type="text"
+              value={form.ga4MeasurementId}
+              onChange={(e) => setForm({ ...form, ga4MeasurementId: e.target.value })}
+              placeholder="G-WXSJDV5WPH"
+              className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs font-mono-ledger"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
+              Google Tag Manager ID
+            </label>
+            <input
+              type="text"
+              value={form.gtmContainerId || ""}
+              onChange={(e) => setForm({ ...form, gtmContainerId: e.target.value })}
+              placeholder="GTM-NNDCGK9M"
+              className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs font-mono-ledger"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider mb-1">
+              Microsoft Clarity Project ID
+            </label>
+            <input
+              type="text"
+              value={form.clarityProjectId || ""}
+              onChange={(e) => setForm({ ...form, clarityProjectId: e.target.value })}
+              placeholder="ztz9jwouoy"
+              className="w-full min-h-11 px-3.5 rounded-xl bg-[#F5EFE2] border border-[#B5854B]/35 text-xs font-mono-ledger"
+            />
+          </div>
         </div>
       </section>
 

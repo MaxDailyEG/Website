@@ -148,4 +148,6 @@ export const settingsInputSchema = z.object({
   visitBannerImageUrl: z.string().trim().max(500),
   businessInfoVerified: z.boolean(),
   ga4MeasurementId: z.string().trim().max(60),
+  gtmContainerId: z.string().trim().max(60),
+  clarityProjectId: z.string().trim().max(60),
 });

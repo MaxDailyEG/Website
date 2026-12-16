@@ -72,7 +72,9 @@ export const INITIAL_SETTINGS: WebsiteSettings = {
   visitBannerImageUrl: "/images/cafe/cafe-espresso-bar.webp",
   businessInfoVerified: false,
 
-  ga4MeasurementId: "",
+  ga4MeasurementId: "G-WXSJDV5WPH",
+  gtmContainerId: "GTM-NNDCGK9M",
+  clarityProjectId: "ztz9jwouoy",
   updatedAt: NOW,
 };
 

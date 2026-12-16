@@ -6,6 +6,7 @@ import type { WebsiteSettings } from "@/types/domain";
 import { BottomNav } from "@/components/navigation/BottomNav";
 import { SocialHubModal } from "@/components/social/SocialHubModal";
 import { FloatingSocialDock } from "@/components/social/FloatingSocialDock";
+import { TrackingScripts } from "@/components/analytics/TrackingScripts";
 import { MaxDailyLogo } from "@/components/branding/MaxDailyLogo";
 import { CafeIcon } from "@/components/icons/CafeIcon";
 import { trackEvent } from "@/lib/analytics/tracker";
@@ -35,6 +36,7 @@ export function CustomerShell({
 
   return (
     <div className="relative z-10 min-h-dvh flex flex-col">
+      <TrackingScripts settings={settings} />
       <BottomNav
         logoUrl={settings.logoUrl}
         onOpenSocialHub={() => setInternalSocialOpen(true)}

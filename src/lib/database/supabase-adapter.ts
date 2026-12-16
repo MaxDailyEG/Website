@@ -1,4 +1,6 @@
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createInitialStorefrontData } from "@/data/seed";
 import type {
@@ -33,7 +35,26 @@ export const supabaseAdapter = {
     const { count } = await sb.from("categories").select("*", { count: "exact", head: true });
     if (count && count > 0) return;
 
-    const seed = createInitialStorefrontData("supabase");
+    const defaults = createInitialStorefrontData("supabase");
+    let seed = defaults;
+    try {
+      const snapPath = path.join(process.cwd(), "src", "data", "published-store.json");
+      if (fs.existsSync(snapPath)) {
+        const snap = JSON.parse(fs.readFileSync(snapPath, "utf8")) as Partial<StorefrontData>;
+        seed = {
+          ...defaults,
+          settings: snap.settings ? { ...defaults.settings, ...snap.settings } : defaults.settings,
+          panels: snap.panels || defaults.panels,
+          categories: Array.isArray(snap.categories) ? snap.categories : defaults.categories,
+          products: Array.isArray(snap.products) ? snap.products : defaults.products,
+          extras: Array.isArray(snap.extras) ? snap.extras : defaults.extras,
+          insidePosts: Array.isArray(snap.insidePosts) ? snap.insidePosts : defaults.insidePosts,
+          storageAdapter: "supabase",
+        };
+      }
+    } catch {
+      seed = defaults;
+    }
     await sb.from("website_settings").upsert({
       setting_key: "main",
       setting_value: seed.settings,

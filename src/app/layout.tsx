@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, IBM_Plex_Mono, Montserrat } from "next/font/google";
-import Script from "next/script";
 import { assetUrl } from "@/lib/assets";
 import "./globals.css";
 
@@ -75,8 +74,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const ga4Id = process.env.NEXT_PUBLIC_GA4_ID?.trim();
-
   return (
     <html
       lang="en"
@@ -97,22 +94,6 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
-
-        {ga4Id ? (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              window.gtag = gtag;
-              gtag('js', new Date());
-              gtag('config', '${ga4Id}', { anonymize_ip: true });`}
-            </Script>
-          </>
-        ) : null}
       </body>
     </html>
   );

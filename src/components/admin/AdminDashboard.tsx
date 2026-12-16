@@ -3,17 +3,24 @@
 import React, { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ExternalLink, LogOut, Rocket } from "lucide-react";
+import { BarChart3, Cloud, ExternalLink, LogOut, Rocket } from "lucide-react";
 import type { StorefrontData } from "@/types/domain";
 import { MaxDailyLogo } from "@/components/branding/MaxDailyLogo";
 import { CafeIcon } from "@/components/icons/CafeIcon";
 import { AdminOverviewTab } from "@/components/admin/AdminOverviewTab";
+import { AdminAnalyticsTab } from "@/components/admin/AdminAnalyticsTab";
 import { AdminProductsTab } from "@/components/admin/AdminProductsTab";
 import { AdminCategoriesTab } from "@/components/admin/AdminCategoriesTab";
 import { AdminInsideTab } from "@/components/admin/AdminInsideTab";
 import { AdminSettingsTab } from "@/components/admin/AdminSettingsTab";
 
-export type AdminTabKey = "overview" | "products" | "categories" | "inside" | "settings";
+export type AdminTabKey =
+  | "overview"
+  | "analytics"
+  | "products"
+  | "categories"
+  | "inside"
+  | "settings";
 
 interface AdminDashboardProps {
   initialStore: StorefrontData;
@@ -23,6 +30,7 @@ interface AdminDashboardProps {
 
 const TABS: Array<{ key: AdminTabKey; label: string; href: string; icon: string }> = [
   { key: "overview", label: "Overview", href: "/admin", icon: "nav-home" },
+  { key: "analytics", label: "Analytics", href: "/admin/analytics", icon: "lucide-analytics" },
   { key: "products", label: "Products", href: "/admin/products", icon: "cat-hot-drinks" },
   { key: "categories", label: "Categories & Extras", href: "/admin/categories", icon: "cat-croissants" },
   { key: "inside", label: "Inside Max Daily", href: "/admin/inside", icon: "hotspot-brand-story" },
@@ -117,15 +125,22 @@ export function AdminDashboard({
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              disabled={publishing}
-              onClick={handlePublishLive}
-              className="min-h-10 px-3.5 rounded-full bg-[#163828] text-[#FAF6EE] text-xs font-bold flex items-center gap-1.5 hover:bg-[#23503B] disabled:opacity-50 transition cursor-pointer"
-            >
-              <Rocket className="w-3.5 h-3.5 text-[#D6B284]" />
-              <span>{publishing ? "Publishing..." : "Publish Live"}</span>
-            </button>
+            {store.storageAdapter === "supabase" ? (
+              <span className="min-h-10 px-3.5 rounded-full bg-[#E2EBE5] border border-[#163828]/25 text-[#163828] text-xs font-bold inline-flex items-center gap-1.5">
+                <Cloud className="w-3.5 h-3.5" />
+                <span>Live Cloud Sync</span>
+              </span>
+            ) : (
+              <button
+                type="button"
+                disabled={publishing}
+                onClick={handlePublishLive}
+                className="min-h-10 px-3.5 rounded-full bg-[#163828] text-[#FAF6EE] text-xs font-bold flex items-center gap-1.5 hover:bg-[#23503B] disabled:opacity-50 transition cursor-pointer"
+              >
+                <Rocket className="w-3.5 h-3.5 text-[#D6B284]" />
+                <span>{publishing ? "Publishing..." : "Publish Live"}</span>
+              </button>
+            )}
             <Link
               href="/"
               target="_blank"
@@ -160,11 +175,15 @@ export function AdminDashboard({
                     : "bg-[#F5EFE2] text-[#141312] border-[#B5854B]/35 hover:bg-[#E9DFCE]"
                 }`}
               >
-                <CafeIcon
-                  slug={t.icon}
-                  size={16}
-                  className={active ? "brightness-0 invert" : ""}
-                />
+                {t.icon === "lucide-analytics" ? (
+                  <BarChart3 className={`w-4 h-4 ${active ? "text-[#B5854B]" : "text-[#77583C]"}`} />
+                ) : (
+                  <CafeIcon
+                    slug={t.icon}
+                    size={16}
+                    className={active ? "brightness-0 invert" : ""}
+                  />
+                )}
                 <span>{t.label}</span>
               </button>
             );
@@ -176,6 +195,12 @@ export function AdminDashboard({
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
         {activeTab === "overview" && (
           <AdminOverviewTab store={store} onNavigateTab={handleTabSwitch} />
+        )}
+        {activeTab === "analytics" && (
+          <AdminAnalyticsTab
+            settings={store.settings}
+            onNavigateSettings={() => handleTabSwitch("settings")}
+          />
         )}
         {activeTab === "products" && (
           <AdminProductsTab

@@ -1,16 +1,46 @@
 "use client";
 
-import React from "react";
-import { ArrowRight, Database } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Activity, ArrowRight, BarChart3, Database } from "lucide-react";
 import type { StorefrontData } from "@/types/domain";
 import { CafeIcon } from "@/components/icons/CafeIcon";
 
 interface AdminOverviewTabProps {
   store: StorefrontData;
-  onNavigateTab: (tab: "products" | "categories" | "inside" | "settings") => void;
+  onNavigateTab: (tab: "analytics" | "products" | "categories" | "inside" | "settings") => void;
+}
+
+interface OverviewAnalyticsSnapshot {
+  activeNow: number;
+  todayVisits: number;
+  last7DaysVisits: number;
+  uniqueVisitors: number;
+  totalPageviews: number;
 }
 
 export function AdminOverviewTab({ store, onNavigateTab }: AdminOverviewTabProps) {
+  const [analytics, setAnalytics] = useState<OverviewAnalyticsSnapshot | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    fetch("/api/admin/analytics", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (mounted && json) {
+          setAnalytics({
+            activeNow: json.activeNow ?? 0,
+            todayVisits: json.todayVisits ?? 0,
+            last7DaysVisits: json.last7DaysVisits ?? 0,
+            uniqueVisitors: json.uniqueVisitors ?? 0,
+            totalPageviews: json.totalPageviews ?? 0,
+          });
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      mounted = false;
+    };
+  }, []);
   const totalProducts = store.products.length;
   const activeProducts = store.products.filter((p) => p.availability === "available").length;
   const unavailableProducts = store.products.filter((p) => p.availability !== "available").length;
@@ -56,6 +86,61 @@ export function AdminOverviewTab({ store, onNavigateTab }: AdminOverviewTabProps
         >
           Brand & Contact Settings
         </button>
+      </div>
+
+      {/* Live Visitor Counter Snapshot */}
+      <div className="rounded-2xl bg-[#FAF6EE] border border-[#163828]/35 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+          <div className="flex items-center gap-2.5">
+            <span className="w-9 h-9 rounded-xl bg-[#163828] text-[#FAF6EE] flex items-center justify-center">
+              <BarChart3 className="w-4 h-4 text-[#D6B284]" />
+            </span>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#163828] flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#163828] animate-pulse" />
+                LIVE VISITOR COUNTER · GA4 · CLARITY
+              </p>
+              <p className="text-xs text-[#625D57]">
+                Real-time storefront traffic &amp; engagement overview
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigateTab("analytics")}
+            className="min-h-9 px-3.5 rounded-full bg-[#163828] text-[#FAF6EE] text-[11px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 hover:bg-[#23503B] transition cursor-pointer"
+          >
+            <Activity className="w-3.5 h-3.5 text-[#D6B284]" />
+            <span>Open Full Analytics</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="rounded-xl bg-[#F5EFE2] border border-[#B5854B]/25 px-3.5 py-2.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#163828]">Active Now</p>
+            <p className="font-editorial text-2xl font-bold text-[#141312] mt-0.5">
+              {analytics ? analytics.activeNow : "—"}
+            </p>
+          </div>
+          <div className="rounded-xl bg-[#F5EFE2] border border-[#B5854B]/25 px-3.5 py-2.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#77583C]">Today Views</p>
+            <p className="font-editorial text-2xl font-bold text-[#141312] mt-0.5">
+              {analytics ? analytics.todayVisits : "—"}
+            </p>
+          </div>
+          <div className="rounded-xl bg-[#F5EFE2] border border-[#B5854B]/25 px-3.5 py-2.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#77583C]">Last 7 Days</p>
+            <p className="font-editorial text-2xl font-bold text-[#141312] mt-0.5">
+              {analytics ? analytics.last7DaysVisits : "—"}
+            </p>
+          </div>
+          <div className="rounded-xl bg-[#F5EFE2] border border-[#B5854B]/25 px-3.5 py-2.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#77583C]">Unique Visitors</p>
+            <p className="font-editorial text-2xl font-bold text-[#141312] mt-0.5">
+              {analytics ? analytics.uniqueVisitors : "—"}
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Metrics Grid */}

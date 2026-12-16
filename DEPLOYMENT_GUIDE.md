@@ -1,35 +1,50 @@
-# MAX DAILY — Production Deployment Guide
+# MAX DAILY — Production Deployment Guide (Vercel + Supabase Live Admin)
 
-## 1. Supabase Database & Storage Setup (Production Persistence)
-1. Create a new project in [Supabase](https://supabase.com).
-2. Open the **SQL Editor** and execute the migration scripts in order:
+Deploying to **Vercel + Supabase** (both free tier) makes the entire website AND `/admin` + `/admin/analytics` live 24/7 from any phone or computer—edits and WebP image uploads go live immediately with zero local server required.
+
+---
+
+## Step 1 — Create Free Supabase Project (~90 seconds)
+1. Sign in at [supabase.com](https://supabase.com) and click **New Project** (name it `max-daily`).
+2. Open **SQL Editor → New Query** and run the 4 migration files from `supabase/migrations/` in order:
    1. `supabase/migrations/001_initial_schema.sql`
    2. `supabase/migrations/002_rls_policies.sql`
    3. `supabase/migrations/003_storage_buckets.sql`
-3. Under **Authentication > Users**, create your owner admin user (`email` + `password`).
-4. Copy your Project URL, `anon` public key, and `service_role` secret key from **Project Settings > API**.
-5. On first request with Supabase keys configured, the server repository automatically seeds all 73 verified V5 products, 12+1 categories, 9 Cup Extras, the 360° scene, 5 hotspots, and default settings into PostgreSQL.
+   4. `supabase/migrations/004_analytics_events.sql` *(enables live Visitor Counter & Analytics)*
+3. Open **Authentication → Users → Add User** and create your owner admin login (e.g. `admin@maxdaily.cafe` + strong password).
+4. Open **Project Settings → API** and copy:
+   - **Project URL** (`NEXT_PUBLIC_SUPABASE_URL`)
+   - **anon public key** (`NEXT_PUBLIC_SUPABASE_ANON_KEY`)
+   - **service_role secret key** (`SUPABASE_SERVICE_ROLE_KEY`)
 
-> **Note**: On serverless hosts like Vercel, the local `data/store.json` filesystem is read-only at runtime—always configure Supabase keys before deploying to Vercel so Admin edits and media uploads persist in PostgreSQL and Supabase Storage (`max-daily-media`).
+> **Automatic Seeding**: On the very first visit with Supabase keys configured, the app automatically seeds all 73 menu items, 12 categories, 9 Cup Extras, your saved MAX DAILY business settings, social links, and analytics IDs (`G-WXSJDV5WPH`, `GTM-NNDCGK9M`, `ztz9jwouoy`) from `src/data/published-store.json`.
 
-## 2. Environment Variables (Vercel / Production Host)
-Configure the following in **Vercel Project Settings > Environment Variables** (see `ENVIRONMENT_VARIABLES.md` for details):
-- `NEXT_PUBLIC_SITE_URL` = `https://your-production-domain.com`
-- `ADMIN_SESSION_SECRET` = *strong 32+ character random secret*
-- `NEXT_PUBLIC_SUPABASE_URL` = `https://<project-ref>.supabase.co`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY` = `<anon-key>`
-- `SUPABASE_SERVICE_ROLE_KEY` = `<service-role-key>` *(Server-only! Never prefix with `NEXT_PUBLIC_`)*
-- `SUPABASE_STORAGE_BUCKET` = `max-daily-media`
-- *(Optional)* `GOOGLE_PLACES_API_KEY` & `GOOGLE_PLACE_ID` for live server-side Google Reviews ratings
-- *(Optional)* `NEXT_PUBLIC_GA4_ID` for Google Analytics 4
+---
 
-## 3. Deploying to Vercel
-1. Push `generic 3d website` to a private GitHub/GitLab repository (excluding `.env.local` and `node_modules`).
-2. Import the repository in Vercel (`Framework Preset: Next.js`, `Build Command: npm run build`).
-3. Deploy and sign in at `/admin/login` to enter verified café street address, opening hours, phone, WhatsApp, Instagram, Facebook, and Google Maps URLs, then check **"Mark Business Info Verified"** in `/admin/settings`.
+## Step 2 — Connect GitHub Repo to Vercel (~60 seconds)
+1. Sign in at [vercel.com](https://vercel.com) with GitHub.
+2. Click **Add New → Project** and import **`MaxDailyEG/Website`**.
+3. Keep defaults (**Framework Preset: Next.js**, **Root Directory: `.`**).
+4. Under **Environment Variables**, paste these keys:
+   - `NEXT_PUBLIC_SITE_URL` = `https://<your-project>.vercel.app` *(or your custom domain)*
+   - `ADMIN_SESSION_SECRET` = *(any random 32+ character string)*
+   - `NEXT_PUBLIC_SUPABASE_URL` = `https://<project-ref>.supabase.co`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = `<anon-key>`
+   - `SUPABASE_SERVICE_ROLE_KEY` = `<service-role-key>` *(Server-only)*
+   - `SUPABASE_STORAGE_BUCKET` = `max-daily-media`
+   - `NEXT_PUBLIC_GA4_ID` = `G-WXSJDV5WPH`
+   - `NEXT_PUBLIC_GTM_ID` = `GTM-NNDCGK9M`
+   - `NEXT_PUBLIC_CLARITY_ID` = `ztz9jwouoy`
+5. Click **Deploy**.
 
-## 4. Upgrading to an On-Site 360° Camera Capture
-Whenever an on-site 360° equirectangular photograph (`2:1` aspect ratio, e.g. Insta360 / Ricoh Theta `4096×2048` JPG/WebP) is captured:
-1. Sign in to `/admin/panorama`.
-2. Click **Edit Scene Settings** (or **Add Scene**), upload the 2:1 equirectangular image, ensure Projection Mode is **True 360° Equirectangular (2:1)**, and save.
-3. Click directly on the new panorama inside the **Visual Hotspot Studio** to snap each hotspot pin to the exact real-world counter, espresso machine, tablet, and menu board.
+---
+
+## Step 3 — Verify Live Site & Admin Studio (~30 seconds)
+1. Open `https://<your-project>.vercel.app/admin/login` from your phone or PC and sign in with your Supabase Admin email & password.
+2. Confirm the green **Live Cloud Sync** badge appears in the top bar—every menu edit, price change, Inside Max Daily post, and WebP upload now persists in Supabase and updates the live site immediately.
+3. Open `/admin/analytics` to view your live Visitor Counter (Active Now, Today, 7-Day chart, Top Menu Items, Social Clicks) plus 1-click links to **Google Analytics 4 (`G-WXSJDV5WPH`)** and **Microsoft Clarity (`ztz9jwouoy`)**.
+
+---
+
+## GitHub Pages Static Mirror (Automatic)
+Pushing to `main` on `MaxDailyEG/Website` also continues to auto-build the static mirror at `https://maxdailyeg.github.io/Website/` with GA4, GTM, and Clarity active. Note that `/admin` and live server-side visitor storage require Vercel (Node/Serverless runtime).
