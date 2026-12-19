@@ -37,14 +37,14 @@
     "facebookHandle": "@MaxDaily.EG",
     "tiktokUrl": "https://www.tiktok.com/@maxdaily.eg",
     "tiktokHandle": "@maxdaily.eg",
-    "googleMapsUrl": "https://maps.app.goo.gl/N43FaPy3U2KAswJT9?g_st=ac",
+    "googleMapsUrl": "https://maps.app.goo.gl/WUWnQ6fHwTXLmjxL7",
     "googleReviewsUrl": "https://share.google/ceCmXiLRx8umqWh9t",
     "googlePlaceId": "",
     "whatsappUrl": "",
     "whatsappNumber": "",
     "phone": "+201095602787",
     "addressLine1": "waiting for your visit",
-    "addressLine2": "Khaled Ibn El-Waleed St., El-Mahalla El-Kubra",
+    "addressLine2": "تقسيم الشامى, المحله الكبرى , بجوار معمل طيبه للأشعة.",
     "openingHours": "From 10:00 AM TO 2:00 AM",
     "wifiNetwork": "",
     "wifiPassword": "",
@@ -53,9 +53,9 @@
     "visitBannerImageUrl": "/uploads/gemini-generated-gif-w02gfow02gfow02g-mxow7z4n.webp",
     "businessInfoVerified": true,
     "ga4MeasurementId": "G-WXSJDV5WPH",
-    "updatedAt": "2026-12-15T16:59:22.751Z",
     "gtmContainerId": "GTM-NNDCGK9M",
-    "clarityProjectId": "ztz9jwouoy"
+    "clarityProjectId": "ztz9jwouoy",
+    "updatedAt": "2026-12-19T15:29:07.067Z"
   },
   "panels": {
     "brand_story": {
@@ -72,7 +72,7 @@
       "imageUrl": "/images/cafe/cafe-story-wall.webp",
       "ctaLabel": "Explore Full Menu",
       "ctaHref": "/menu",
-      "updatedAt": "2026-12-15T16:59:22.767Z"
+      "updatedAt": "2026-12-19T15:29:07.172Z"
     },
     "coffee_experience": {
       "id": "coffee_experience",
@@ -88,7 +88,7 @@
       "imageUrl": "/uploads/gemini-generated-gif-w02gfow02gfow02g-mxovn9th.webp",
       "ctaLabel": "Browse Drinks Menu",
       "ctaHref": "/menu?section=drinks",
-      "updatedAt": "2026-12-15T16:59:22.782Z"
+      "updatedAt": "2026-12-19T15:29:07.258Z"
     }
   },
   "categories": [
@@ -2464,5 +2464,5 @@
       "updatedAt": "2026-12-15T15:43:53.281Z"
     }
   ],
-  "exportedAt": "2026-12-15T16:59:22.811Z"
+  "exportedAt": "2026-12-19T15:29:07.461Z"
 }
