@@ -45,7 +45,7 @@
     "phone": "+201095602787",
     "addressLine1": "waiting for your visit",
     "addressLine2": "تقسيم الشامى, المحله الكبرى , بجوار معمل طيبه للأشعة.",
-    "openingHours": "From 10:00 AM TO 2:00 AM",
+    "openingHours": "From 9:00 AM TO 1:00 AM",
     "wifiNetwork": "",
     "wifiPassword": "",
     "socialWelcomeTitle": "Connect With MAX DAILY",
@@ -55,7 +55,7 @@
     "ga4MeasurementId": "G-WXSJDV5WPH",
     "gtmContainerId": "GTM-NNDCGK9M",
     "clarityProjectId": "ztz9jwouoy",
-    "updatedAt": "2026-12-19T15:29:07.067Z"
+    "updatedAt": "2026-12-21T17:42:12.800Z"
   },
   "panels": {
     "brand_story": {
@@ -72,7 +72,7 @@
       "imageUrl": "/images/cafe/cafe-story-wall.webp",
       "ctaLabel": "Explore Full Menu",
       "ctaHref": "/menu",
-      "updatedAt": "2026-12-19T15:29:07.172Z"
+      "updatedAt": "2026-12-21T17:42:12.812Z"
     },
     "coffee_experience": {
       "id": "coffee_experience",
@@ -88,7 +88,7 @@
       "imageUrl": "/uploads/gemini-generated-gif-w02gfow02gfow02g-mxovn9th.webp",
       "ctaLabel": "Browse Drinks Menu",
       "ctaHref": "/menu?section=drinks",
-      "updatedAt": "2026-12-19T15:29:07.258Z"
+      "updatedAt": "2026-12-21T17:42:12.823Z"
     }
   },
   "categories": [
@@ -2464,5 +2464,5 @@
       "updatedAt": "2026-12-15T15:43:53.281Z"
     }
   ],
-  "exportedAt": "2026-12-19T15:29:07.461Z"
+  "exportedAt": "2026-12-21T17:42:12.845Z"
 }
