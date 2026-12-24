@@ -1260,11 +1260,11 @@
       "allergens": [],
       "options": [],
       "availability": "available",
-      "isFeatured": true,
+      "isFeatured": false,
       "sortOrder": 35,
       "requiresVerification": false,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-24T21:43:29.023Z"
     },
     {
       "id": "prod-iced-salted-caramel",
@@ -1660,11 +1660,11 @@
       "allergens": [],
       "options": [],
       "availability": "available",
-      "isFeatured": false,
+      "isFeatured": true,
       "sortOrder": 47,
       "requiresVerification": false,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-24T21:43:23.673Z"
     },
     {
       "id": "prod-paradise-refresher",
@@ -1864,11 +1864,11 @@
       "allergens": [],
       "options": [],
       "availability": "available",
-      "isFeatured": false,
+      "isFeatured": true,
       "sortOrder": 55,
       "requiresVerification": false,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-24T21:43:18.353Z"
     },
     {
       "id": "prod-classic-vanilla",
@@ -1933,12 +1933,12 @@
       "allergens": [],
       "options": [],
       "availability": "available",
-      "isFeatured": false,
+      "isFeatured": true,
       "badge": "Featured",
       "sortOrder": 58,
       "requiresVerification": false,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-24T21:43:16.576Z"
     },
     {
       "id": "prod-mango-passion",
@@ -2026,11 +2026,11 @@
       "allergens": [],
       "options": [],
       "availability": "available",
-      "isFeatured": false,
+      "isFeatured": true,
       "sortOrder": 62,
       "requiresVerification": false,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-24T21:43:12.271Z"
     },
     {
       "id": "prod-strawberry-smoothie",
@@ -2133,9 +2133,9 @@
       "price": 110,
       "secondaryPrice": null,
       "currency": "EGP",
-      "imageUrl": "/uploads/red-velvet-hd-my22zw6p.webp",
+      "imageUrl": "/uploads/red-velvet-round-hd-my238guz.webp",
       "gallery": [
-        "/uploads/red-velvet-hd-my22zw6p.webp"
+        "/uploads/red-velvet-round-hd-my238guz.webp"
       ],
       "ingredients": [],
       "allergens": [],
@@ -2145,7 +2145,7 @@
       "sortOrder": 67,
       "requiresVerification": false,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-24T21:36:16.836Z"
+      "updatedAt": "2026-12-24T21:42:58.046Z"
     },
     {
       "id": "prod-raspberry-mousse",
@@ -2289,11 +2289,11 @@
       "allergens": [],
       "options": [],
       "availability": "available",
-      "isFeatured": false,
+      "isFeatured": true,
       "sortOrder": 72,
       "requiresVerification": false,
       "createdAt": "2026-12-07T12:00:00.000Z",
-      "updatedAt": "2026-12-07T12:00:00.000Z"
+      "updatedAt": "2026-12-24T21:43:07.911Z"
     },
     {
       "id": "prod-cookies",
@@ -2464,5 +2464,5 @@
       "updatedAt": "2026-12-15T15:43:53.281Z"
     }
   ],
-  "exportedAt": "2026-12-24T21:36:21.410Z"
+  "exportedAt": "2026-12-24T21:43:44.018Z"
 }
